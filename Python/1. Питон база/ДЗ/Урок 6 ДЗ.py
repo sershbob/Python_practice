@@ -7,13 +7,13 @@
 
 Проверь также вариант, когда data = ("Борис", 30) (не хватает одного элемента).
 '''
-# # data = ("Анна", 28, "Москва")
-# data = ('Борис', 30)
-# try:
-#     name, age, city = data
-#     print(name)
-# except:
-#     print('Ошибка распаковки: неверный формат данных')
+# data = ("Анна", 28, "Москва")
+data = ('Борис', 30)
+try:
+    name, age, city = data
+    print(name)
+except:
+    print('Ошибка распаковки: неверный формат данных')
 
 
 '''
@@ -23,15 +23,15 @@
 и возвращает список только тех, которые являются числами (int или float).
 Вызови её с разными типами: collect_numbers(10, "abc", 3.5, None, 7).
 '''
-# def collect_numbers(*args):
-#     digits = []
-#     for arg in args:
-#         if isinstance(arg, (int, float)):
-#             digits.append(arg)
-#     print(digits)
+def collect_numbers(*args):
+    digits = []
+    for arg in args:
+        if isinstance(arg, (int, float)):
+            digits.append(arg)
+    print(digits)
 
-# # collect_numbers(10, "abc", 3.5, None, 7)
-# # collect_numbers(10, '4', ('hello', 5),  "abc", 3.5, None, 7, ['list', 67])
+# collect_numbers(10, "abc", 3.5, None, 7)
+# collect_numbers(10, '4', ('hello', 5),  "abc", 3.5, None, 7, ['list', 67])
 '''
 ДЗ
 Условие:
@@ -42,17 +42,17 @@
 Для простоты: посчитай сумму rest и подели на длину rest. 
 Но дополнительно сделай проверку: если длина rest равна 0 — выведи Делить не на что.
 '''
-# values = [100, 20, 5, 0, 8]
-# # values = [23, 567]
-# # values = [0, 0, 0]
-# first, second, *rest = values
-# try:
-#     if len(rest)>0:
-#         print(round(sum(rest)/len(rest),1))
-#     else:
-#         print('Делить не на что')
-# except:
-#     print('Ошибка')
+values = [100, 20, 5, 0, 8]
+# values = [23, 567]
+# values = [0, 0, 0]
+first, second, *rest = values
+try:
+    if len(rest)>0:
+        print(round(sum(rest)/len(rest),1))
+    else:
+        print('Делить не на что')
+except:
+    print('Ошибка')
 
 '''
 ДЗ
@@ -69,15 +69,15 @@ create_user(name="Мария", age=25)
 
 create_user(name="Иван") (должно вызвать ошибку).
 '''
-# def create_user(**kwargs):
-#     try:
-#         print(f'Пользователь: {kwargs['name']}, возраст: {kwargs['age']}')
-#     except:
-#         print('Ошибка: недостаточно данных или данные указаны неверно')
+def create_user(**kwargs):
+    try:
+        print(f'Пользователь: {kwargs['name']}, возраст: {kwargs['age']}')
+    except:
+        print('Ошибка: недостаточно данных или данные указаны неверно')
 
-# # create_user(name="Мария", age=25)
-# # create_user(name="Иван") 
-# # create_user(name="Глеб", hobby='tennis') 
+# create_user(name="Мария", age=25)
+# create_user(name="Иван") 
+# create_user(name="Глеб", hobby='tennis') 
 '''
 ДЗ
 Цель: распаковать кортежи в цикле и обработать ValueError при преобразовании строки в число.
@@ -89,16 +89,16 @@ create_user(name="Иван") (должно вызвать ошибку).
 Ошибка: возраст для <name> не является числом, но не прерывай цикл.
 Для корректных записей выведи: <name>: <age>.
 '''
-# records = [("Анна", "25"), ("Борис", "тридцать"), ("Виктор", "30")]
+records = [("Анна", "25"), ("Борис", "тридцать"), ("Виктор", "30")]
 
-# for record in records:
-#     name, age_str = record
-#     try:
-#         int(age_str)
-#         print(f'{name}, {age_str}')
-#     except:
-#         print(f'Возраст для {name} не является числом')
-#         continue
+for record in records:
+    name, age_str = record
+    try:
+        int(age_str)
+        print(f'{name}, {age_str}')
+    except:
+        print(f'Возраст для {name} не является числом')
+        continue
     
 
 '''
