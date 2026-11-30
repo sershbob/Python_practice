@@ -1,0 +1,2027 @@
+{
+  "conversation_id": "6abd18dd-ebc8-83eb-acde-c30ff68cff5e",
+  "conversation_template_id": "g-p-6ab6a3add1008191a135b7b65b5157be",
+  "create_time": 1790777566.352281,
+  "current_node": "bac7eb3c-0779-40b8-918e-b20b033a4b40",
+  "default_model_slug": "gpt-6",
+  "id": "6abd18dd-ebc8-83eb-acde-c30ff68cff5e",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": false,
+  "is_study_mode": false,
+  "mapping": {
+    "004eccef-7a72-47b8-ac37-1f6e03ef5ac1": {
+      "id": "004eccef-7a72-47b8-ac37-1f6e03ef5ac1",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Привет! Научи меня читать план EXPLAIN и EXPLAIN ANALYZE"
+          ]
+        },
+        "create_time": 1790777598.6,
+        "id": "004eccef-7a72-47b8-ac37-1f6e03ef5ac1",
+        "metadata": {
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          }
+        }
+      },
+      "parent": "client-created-root"
+    },
+    "05edc277-9326-4cad-b7c2-b74dc1da4445": {
+      "id": "05edc277-9326-4cad-b7c2-b74dc1da4445",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Правильно. **B — `user_identity`.**\n\nСмотри на структуру:\n\n```text id=\"tq2y8m\"\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n  -> Hash\n       -> Seq Scan on user_identity ui\n```\n\nВетка:\n\n```text\nHash\n  -> Seq Scan on user_identity\n```\n\nозначает, что именно результат чтения `user_identity` поступает в `Hash`, из которого строится хеш-таблица.\n\nА затем строки `calculation_osago` используются для поиска совпадений в этой хеш-таблице.\n\nВажно: в реальном плане оптимизатор выбирает сторону для построения hash table исходя из оценок стоимости и объёма данных. Поэтому не стоит запоминать правило «правая таблица всегда hash». Смотри именно на расположение узла `Hash`.\n\nСледующая важная вещь — **почему оптимизатор вообще выбрал `Hash Join`, а не `Nested Loop`**.\n\nПредставим два варианта:\n\n```text\nNested Loop:\n1 000 000 строк × поиск\n```\n\nи\n\n```text\nHash Join:\n1 000 000 строк → построить hash\n10 000 000 строк → один проход\n```\n\nДля больших объёмов второй вариант часто выгоднее.\n\nНо есть ещё третий участник — `Merge Join`. Его тоже нужно научиться узнавать.\n\nИ после этого мы перейдём к **самому важному именно для Greenplum: `Motion`**. Там появляются `Broadcast Motion`, `Redistribute Motion` и `Gather Motion`, и вот их уже очень полезно уметь находить в плане твоих рабочих запросов."
+          ]
+        },
+        "create_time": 1791489492.820211,
+        "id": "05edc277-9326-4cad-b7c2-b74dc1da4445",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "t5p5jz",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "vkgqll",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "bxfw1j",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "7llu6e",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "cbd5fe2d-02d5-48b0-a3bb-6ff99f443b50",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "55604d48-795d-48fc-949f-38b689ce6790"
+    },
+    "0f00280f-dffe-4a51-a4a7-ca32a8ae86eb": {
+      "id": "0f00280f-dffe-4a51-a4a7-ca32a8ae86eb",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "B"
+          ]
+        },
+        "create_time": 1793694848.986,
+        "id": "0f00280f-dffe-4a51-a4a7-ca32a8ae86eb"
+      },
+      "parent": "c2c2ee9b-8abb-4bcd-82c5-647f79313070"
+    },
+    "1030dbdc-725c-4704-bc9e-bb96feb2a551": {
+      "id": "1030dbdc-725c-4704-bc9e-bb96feb2a551",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №19: c. Проверь и объясни."
+          ]
+        },
+        "create_time": 1793695921.89,
+        "id": "1030dbdc-725c-4704-bc9e-bb96feb2a551"
+      },
+      "parent": "c73c3644-dc63-4d1c-98d1-a4f47ae4f6fe"
+    },
+    "15b007c6-ccf9-443d-90c7-b6ffe014bb47": {
+      "id": "15b007c6-ccf9-443d-90c7-b6ffe014bb47",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Давай! Предлагаю изучить `EXPLAIN` и `EXPLAIN ANALYZE` на практике, на примерах Greenplum, поскольку именно с ним ты работаешь.\n\nБудем двигаться постепенно: я буду объяснять отдельные элементы плана, показывать примеры и задавать вопросы. Не просто научимся читать план, а разберёмся, **как по нему находить узкие места SQL-запроса и понимать, что именно нужно оптимизировать.**\n\n## 1. Для начала — что такое EXPLAIN?\n\nКогда ты пишешь SQL-запрос, база данных не выполняет его буквально сверху вниз.\n\nСначала оптимизатор анализирует запрос и выбирает способ его выполнения:\n- какие таблицы читать;\n- каким способом читать данные;\n- в каком порядке соединять таблицы;\n- где выполнять фильтрацию;\n- нужно ли сортировать данные;\n- как распределять данные между сегментами Greenplum.\n\nРезультат этой работы — план выполнения (Execution Plan).\n\nЕсть две основные команды.\n\n**EXPLAIN**\n\n```sql\nEXPLAIN\nSELECT *\nFROM mart.calculation_osago\nWHERE calculation_datetime >= '2026-01-01';\n```\n\nПоказывает предполагаемый план выполнения, но сам запрос не выполняет.\n\n**EXPLAIN ANALYZE**\n\n```sql\nEXPLAIN ANALYZE\nSELECT *\nFROM mart.calculation_osago\nWHERE calculation_datetime >= '2026-01-01';\n```\n\nВыполняет запрос и показывает фактические показатели: сколько времени заняли операции, сколько строк обработано и насколько реальные результаты отличаются от оценок оптимизатора.\n\n<box border radius=\"lg\" gap={3} padding={3}>\n  **Главное отличие**\n\n  <grid columns={2} gap={2}>\n    <grid-item>\n      <badge color=\"info\">EXPLAIN</badge>\n      <title size=\"lg\">Планирует</title>\n      <text size=\"sm\" color=\"secondary\">Показывает, как база собирается выполнить запрос.</text>\n    </grid-item>\n    <grid-item>\n      <badge color=\"success\">EXPLAIN ANALYZE</badge>\n      <title size=\"lg\">Выполняет</title>\n      <text size=\"sm\" color=\"secondary\">Показывает, как запрос выполнился на самом деле.</text>\n    </grid-item>\n  </grid>\n</box>\n\nВажный момент: `EXPLAIN ANALYZE` действительно запускает запрос. Поэтому на больших таблицах Greenplum, например `mart.event_web`, нужно быть осторожным.\n\n---\n\n## 2. Из чего состоит план?\n\nНачнём с простого примера.\n\nПредставим, что мы выполнили:\n\n```sql\nEXPLAIN\nSELECT *\nFROM mart.calculation_osago\nWHERE calculation_type = 'osago_search';\n```\n\nДопустим, получили такой план:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..15000.00 rows=100000 width=250)\n  Filter: (calculation_type = 'osago_search')\n```\n\nЭто учебный пример, не реальный план твоей таблицы.\n\nРазберём его по частям.\n\n### 2.1. Seq Scan\n\n```text\nSeq Scan on calculation_osago\n```\n\nЭто тип операции.\n\n`Seq Scan` — последовательное сканирование таблицы.\n\nТо есть база читает таблицу последовательно, проверяя строки на соответствие условию.\n\nДля понимания можно представить:\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  **Таблица calculation_osago**\n  <text color=\"secondary\" size=\"xs\">Условная последовательность строк</text>\n  {#each [{id:1,type:\"osago_search\"},{id:2,type:\"osago_order\"},{id:3,type:\"osago_search\"},{id:4,type:\"osago_order\"},{id:5,type:\"osago_search\"}] as r}\n    <row align=\"center\" border radius=\"md\" padding={2}>\n      <text tabularNums weight=\"medium\" width=\"40px\">{r.id}</text>\n      <text size=\"sm\">{r.type}</text>\n      <spacer/>\n      {#if r.type === \"osago_search\"}\n        <badge color=\"success\">Подходит</badge>\n      {:else}\n        <badge color=\"secondary\">Отброшена</badge>\n      {/if}\n    </row>\n  {/each}\n  <text color=\"secondary\" size=\"xs\">Для простоты показаны только пять строк.</text>\n</box>\n\nВажно: `Seq Scan` сам по себе не означает, что запрос плохой.\n\nЕсли нужно прочитать большую часть таблицы, последовательное сканирование может быть эффективнее использования индекса.\n\n### 2.2. cost\n\n```text\ncost=0.00..15000.00\n```\n\nЗдесь два числа:\n\n- `0.00` — стоимость получения первой строки;\n- `15000.00` — стоимость получения всех строк.\n\nЭто условные единицы стоимости, а не секунды и не миллисекунды.\n\nЧем меньше стоимость, тем дешевле операция по оценке оптимизатора. Но сравнивать её нужно в контексте планов и альтернатив одного запроса.\n\n### 2.3. rows\n\n```text\nrows=100000\n```\n\nОптимизатор предполагает, что операция вернёт 100 000 строк.\n\nЭто именно оценка, а не фактическое количество.\n\nВ дальнейшем мы научимся находить ситуации, когда оценка сильно отличается от реальности. Это одна из важнейших причин неэффективных планов.\n\n### 2.4. width\n\n```text\nwidth=250\n```\n\nСредний предполагаемый размер одной строки в байтах.\n\nНапример, если мы используем `SELECT *`, ширина строки может быть большой.\n\nЕсли же выбираем только три необходимых столбца, ширина может уменьшиться.\n\nЭто особенно важно при JOIN, сортировках и перераспределении данных в Greenplum.\n\n---\n\n## 3. Первая проверка знаний\n\nДавай закрепим материал, прежде чем переходить к более сложным операциям.\n\nПредставь, что в плане написано:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..25000.00 rows=500000 width=400)\n```\n\nКак ты интерпретируешь эту строку?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    {#each [{value:\"a\",label:\"База прочитала 25 000 строк, каждая размером 400 байт.\"},{value:\"b\",label:\"База планирует последовательно прочитать таблицу и получить примерно 500 000 строк, средний размер которых оценивается в 400 байт.\"},{value:\"c\",label:\"Запрос выполнялся 25 секунд и обработал 500 000 строк.\"},{value:\"d\",label:\"База использует индекс и получает 500 000 строк.\"}] as o}\n      <radio value={o.value}>{o.label}</radio>\n    {/each}\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>\n\nПосле этого перейдём к следующему этапу: `Filter`, `Index Scan`, `Hash Join`, `Nested Loop` и `Sort`.\n\nА затем отдельно разберём специфику Greenplum: `Gather Motion`, `Redistribute Motion`, `Broadcast Motion` и распределение данных между сегментами. Именно здесь начинается самое интересное при оптимизации твоих рабочих запросов."
+          ]
+        },
+        "create_time": 1790777599.671286,
+        "id": "15b007c6-ccf9-443d-90c7-b6ffe014bb47",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "bf07l5",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "iteay6",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "8cowb4",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "u1alhq",
+              "preview_language": null,
+              "previewable": false
+            },
+            "4": {
+              "edited": false,
+              "id": "9ypkap",
+              "preview_language": null,
+              "previewable": false
+            },
+            "5": {
+              "edited": false,
+              "id": "eh5aey",
+              "preview_language": null,
+              "previewable": false
+            },
+            "6": {
+              "edited": false,
+              "id": "yx031e",
+              "preview_language": null,
+              "previewable": false
+            },
+            "7": {
+              "edited": false,
+              "id": "zxxku3",
+              "preview_language": null,
+              "previewable": false
+            },
+            "8": {
+              "edited": false,
+              "id": "fi2pgu",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "2c6cb92a-6dcb-4d3c-a46b-1f841c9428c5",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {
+            "root": {
+              "answer": "b"
+            }
+          }
+        }
+      },
+      "parent": "004eccef-7a72-47b8-ac37-1f6e03ef5ac1"
+    },
+    "199993cb-3d1e-4525-9b28-55c974167559": {
+      "id": "199993cb-3d1e-4525-9b28-55c974167559",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №18: c. Проверь и объясни."
+          ]
+        },
+        "create_time": 1793695601.379,
+        "id": "199993cb-3d1e-4525-9b28-55c974167559"
+      },
+      "parent": "57e39d0a-6bf9-450e-9f35-583bda82f1a8"
+    },
+    "1b95e132-af88-4ac3-b6e8-ebd5d0dffeea": {
+      "id": "1b95e132-af88-4ac3-b6e8-ebd5d0dffeea",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ A — первый план, скорее всего, эффективнее, поскольку агрегация выполняется до передачи данных через `Gather Motion`.**\n\n## 1. Разберём оба плана\n\n<box border radius=\"lg\" padding={3} gap={3}>\n  <grid columns={2} gap={3}>\n    <grid-item>\n      <text weight=\"medium\">План A</text>\n      <box background=\"surface-secondary\" radius=\"md\" padding={3} gap={2} align=\"center\">\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">Seq Scan</text>\n          <text size=\"xs\" tabularNums>10 000 000 строк</text>\n        </box>\n        <icon name=\"arrow-down\" color=\"secondary\"/>\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">HashAggregate</text>\n          <text size=\"xs\" tabularNums>100 строк</text>\n        </box>\n        <icon name=\"arrow-down\" color=\"secondary\"/>\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">Gather Motion</text>\n          <text size=\"xs\" color=\"success\">100 строк</text>\n        </box>\n      </box>\n    </grid-item>\n    <grid-item>\n      <text weight=\"medium\">План B</text>\n      <box background=\"surface-secondary\" radius=\"md\" padding={3} gap={2} align=\"center\">\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">Seq Scan</text>\n          <text size=\"xs\" tabularNums>10 000 000 строк</text>\n        </box>\n        <icon name=\"arrow-down\" color=\"secondary\"/>\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">Gather Motion</text>\n          <text size=\"xs\" color=\"danger\">10 000 000 строк</text>\n        </box>\n        <icon name=\"arrow-down\" color=\"secondary\"/>\n        <box border radius=\"md\" padding={2} width=\"100%\" align=\"center\">\n          <text weight=\"medium\" size=\"sm\">HashAggregate</text>\n          <text size=\"xs\" tabularNums>100 строк</text>\n        </box>\n      </box>\n    </grid-item>\n  </grid>\n</box>\n\nВ плане A сначала выполняется агрегация на сегментах. Вместо 10 млн строк передаётся только 100.\n\nВ плане B сначала передаются все 10 млн строк, а агрегация выполняется уже на принимающем узле.\n\n### Сравнение\n\n| Показатель | План A | План B |\n|---|---:|---:|\n| Прочитано строк | 10 млн | 10 млн |\n| Передано через Gather | 100 | 10 млн |\n| Сокращение передачи | В 100 000 раз | — |\n\nТаким образом, первый план потенциально значительно эффективнее по объёму сетевой передачи.\n\nОднако есть нюанс: локальная агрегация не всегда даёт окончательный результат. Если одинаковые `partner_name` находятся на разных сегментах, после `Gather Motion` может потребоваться ещё одна, финальная агрегация.\n\n---\n\n## 2. Как это применяется к твоим SQL-запросам\n\nПредставим запрос к `mart.calculation_osago`:\n\n```sql\nSELECT\n    partner_name\n    ,COUNT(*) AS calculations\nFROM mart.calculation_osago\nWHERE calculation_datetime >= '2026-10-01'\n    AND calculation_datetime < '2026-11-01'\nGROUP BY partner_name;\n```\n\nGreenplum может построить план с двухэтапной агрегацией:\n\n```text\nFinalize HashAggregate\n  Group Key: partner_name\n  -> Gather Motion\n       -> Partial HashAggregate\n            Group Key: partner_name\n            -> Seq Scan on calculation_osago\n```\n\nСначала каждый сегмент считает количество расчётов по страховым компаниям, а затем результаты объединяются.\n\nЭто один из признаков потенциально эффективного плана.\n\n## 3. Следующая тема — как искать узкие места в EXPLAIN ANALYZE\n\nМы разобрали основные операторы. Теперь будем учиться анализировать целый план, а не отдельные строки.\n\nДля этого важно смотреть на четыре показателя:\n\n1. `actual time` — где тратится время.\n2. `actual rows` — сколько строк обрабатывается.\n3. `loops` — сколько раз выполняется узел.\n4. `Motion` — сколько данных перемещается между сегментами.\n\n### Вопрос №21\n\nПосмотри на условный план:\n\n```text\nHash Join\n  (actual time=500..15000 rows=100000)\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n       (actual time=0..3000 rows=10000000)\n  -> Hash\n       (actual time=0..11000 rows=1000000)\n       -> Redistribute Motion\n            (actual time=100..10000 rows=1000000)\n            -> Seq Scan on user_identity ui\n                 (actual time=0..1000 rows=1000000)\n```\n\nВсе времена указаны в миллисекундах. Для простоты считаем, что каждый узел выполнялся один раз.\n\nКакой узел в первую очередь стоит исследовать как потенциальное узкое место?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">Seq Scan on calculation_osago — потому что он читает больше всего строк.</radio>\n    <radio value=\"b\">Redistribute Motion — потому что передача данных занимает значительную часть времени выполнения.</radio>\n    <radio value=\"c\">Seq Scan on user_identity — потому что он читает миллион строк.</radio>\n    <radio value=\"d\">Hash Join — потому что любой JOIN всегда является главным узким местом.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №21: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>\n\nЗдесь уже нужно не просто знать названия операторов, а уметь сопоставлять время выполнения разных частей плана."
+          ]
+        },
+        "create_time": 1793696173.129436,
+        "id": "1b95e132-af88-4ac3-b6e8-ebd5d0dffeea",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "gr4rc3",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "41fsvd",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "usuwob",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-6",
+          "parent_id": "72d37f84-2de9-4acc-959f-1a0c581c489d",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {
+            "root": {
+              "answer": "b"
+            }
+          }
+        }
+      },
+      "parent": "92395fc9-54f6-4623-b564-d5d385a90924"
+    },
+    "2390a196-eb2f-4ec6-aea3-d8a1403d5c37": {
+      "id": "2390a196-eb2f-4ec6-aea3-d8a1403d5c37",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №6: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791121428.291,
+        "id": "2390a196-eb2f-4ec6-aea3-d8a1403d5c37"
+      },
+      "parent": "e4efadce-9b83-41f8-bf73-b6b6dbafda20"
+    },
+    "2dc63bf8-be65-4966-bed5-aacec91b4108": {
+      "id": "2dc63bf8-be65-4966-bed5-aacec91b4108",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nОтвет B — `Seq Scan`, скорее всего, будет эффективнее.\n\n### Почему?\n\nПредставим таблицу из 100 миллионов строк.\n\nУсловие:\n\n```sql\nWHERE user_id = 12345\n```\n\nВозвращает 80 миллионов строк.\n\n**Вариант 1. Index Scan**\n\nБаза обращается к индексу, находит нужные записи, а затем получает соответствующие строки из таблицы.\n\nЕсли подходящих строк очень много, это может означать огромное количество обращений к данным таблицы.\n\n**Вариант 2. Seq Scan**\n\nБаза последовательно читает таблицу и сразу проверяет условие для каждой строки.\n\nПри необходимости получить 80% таблицы последовательное чтение часто оказывается дешевле.\n\n### Главное правило\n\n| Ситуация | Вероятно эффективнее |\n|---|---|\n| Нужно получить несколько строк из большой таблицы | Index Scan |\n| Нужно получить большую часть таблицы | Seq Scan |\n| Нужно получить примерно половину таблицы | Зависит от условий и структуры данных |\n\nЭто не жёсткое правило. Оптимизатор учитывает статистику, стоимость чтения, индексы и другие факторы.\n\nВ Greenplum также важно помнить: обычный PostgreSQL-подход с индексами не всегда применим напрямую к распределённым таблицам. Нужно учитывать сегментацию и распределение данных.\n\n---\n\n## Вопрос № 6. Проверим понимание Index Cond и Filter\n\nПосмотри на план:\n\n```text\nIndex Scan using idx_user_id on user_identity\n  Index Cond: (user_id = 12345)\n  Filter: (esia_is_authorized = true)\n  Rows Removed by Filter: 950\n```\n\nЗдесь два условия.\n\nКак ты думаешь, в чём принципиальная разница между `Index Cond` и `Filter`?\n\n**Подсказка:** одно условие используется непосредственно при поиске через индекс, другое применяется к найденным строкам.\n\nВыбери вариант:\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Оба условия выполняются одинаково, просто записаны по-разному.</radio>\n    <radio value=\"b\">Index Cond ограничивает поиск по индексу, а Filter дополнительно проверяет найденные строки.</radio>\n    <radio value=\"c\">Filter выполняется до Index Cond.</radio>\n    <radio value=\"d\">Index Cond показывает фактическое количество строк, а Filter — ожидаемое.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №6: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791064124.73247,
+        "id": "2dc63bf8-be65-4966-bed5-aacec91b4108",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "0aioy7",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "g7ljxe",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "f844fd13-480b-443b-a227-4889be3f159e",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "bbb216a1-7686-470e-94c7-c42944ab956e"
+    },
+    "2f7051f7-0761-4c47-8a38-52e54dde6ad0": {
+      "id": "2f7051f7-0761-4c47-8a38-52e54dde6ad0",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №10: a. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791488311.169,
+        "id": "2f7051f7-0761-4c47-8a38-52e54dde6ad0"
+      },
+      "parent": "4fa3e2b9-bf52-4633-ac5c-d823bee63dcf"
+    },
+    "2f71bd27-cfbf-4bc3-a233-15a1819c5acb": {
+      "id": "2f71bd27-cfbf-4bc3-a233-15a1819c5acb",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ B — `Redistribute Motion` перераспределяет строки между сегментами Greenplum по ключу.**\n\nРазберём подробнее, потому что это один из важнейших операторов при оптимизации запросов в Greenplum.\n\n## 1. Как работает Redistribute Motion\n\nПредставим, что у нас три сегмента Greenplum и две таблицы:\n\n- `calculation_osago` — распределена по `user_id`.\n- `user_identity` — распределена по `user_sk`.\n\nМы соединяем таблицы по `user_id`.\n\nДо перераспределения данные могут находиться так:\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  <text weight=\"medium\" size=\"sm\">До Redistribute Motion</text>\n  <grid columns={3} gap={2}>\n    {#each [{s:\"Segment 1\",a:\"user_id = 101\",b:\"user_id = 303\"},{s:\"Segment 2\",a:\"user_id = 202\",b:\"user_id = 101\"},{s:\"Segment 3\",a:\"user_id = 303\",b:\"user_id = 202\"}] as item}\n      <grid-item>\n        <box background=\"surface-secondary\" radius=\"md\" padding={2} gap={2} align=\"center\">\n          <text weight=\"medium\" size=\"xs\">{item.s}</text>\n          <box background=\"rgba(45,125,210,0.12)\" radius=\"sm\" padding={2} width=\"100%\">\n            <text size=\"3xs\" textAlign=\"center\">calculation</text>\n            <text size=\"xs\" textAlign=\"center\">{item.a}</text>\n          </box>\n          <box background=\"rgba(210,140,40,0.12)\" radius=\"sm\" padding={2} width=\"100%\">\n            <text size=\"3xs\" textAlign=\"center\">identity</text>\n            <text size=\"xs\" textAlign=\"center\">{item.b}</text>\n          </box>\n        </box>\n      </grid-item>\n    {/each}\n  </grid>\n  <row justify=\"center\" align=\"center\" gap={2}>\n    <icon name=\"arrow-down\" color=\"secondary\"/>\n    **Redistribute Motion**\n    <icon name=\"arrow-down\" color=\"secondary\"/>\n  </row>\n  <text weight=\"medium\" size=\"sm\">После перераспределения по user_id</text>\n  <grid columns={3} gap={2}>\n    {#each [{s:\"Segment 1\",id:101},{s:\"Segment 2\",id:202},{s:\"Segment 3\",id:303}] as item}\n      <grid-item>\n        <box background=\"surface-secondary\" radius=\"md\" padding={2} gap={2} align=\"center\">\n          <text weight=\"medium\" size=\"xs\">{item.s}</text>\n          <box background=\"rgba(45,125,210,0.12)\" radius=\"sm\" padding={2} width=\"100%\">\n            <text size=\"xs\" textAlign=\"center\">{item.id}</text>\n          </box>\n          <box background=\"rgba(210,140,40,0.12)\" radius=\"sm\" padding={2} width=\"100%\">\n            <text size=\"xs\" textAlign=\"center\">{item.id}</text>\n          </box>\n          <text size=\"3xs\" color=\"success\">JOIN локально</text>\n        </box>\n      </grid-item>\n    {/each}\n  </grid>\n  <caption>Условная схема: одинаковые ключи направляются на один сегмент.</caption>\n</box>\n\nТеперь строки с одинаковым `user_id` находятся на одном сегменте, и Greenplum может выполнить локальный `Hash Join`.\n\n## 2. Почему Redistribute Motion может быть дорогим?\n\nПредставим, что `calculation_osago` содержит 100 млн строк.\n\nЕсли Greenplum необходимо перераспределить все эти строки, возникают дополнительные затраты:\n\n- Передача данных по сети между сегментами.\n- Сериализация и обработка передаваемых строк.\n- Возможный перекос нагрузки, если одни значения ключа встречаются намного чаще других.\n\nПоэтому при чтении плана мы обращаем внимание не только на `Hash Join`, но и на то, **сколько строк проходит через `Motion`**.\n\nПри этом `Redistribute Motion` не всегда означает проблему. Иногда это наиболее эффективный способ выполнить соединение.\n\n---\n\n## 3. Вопрос №17 — Broadcast Motion\n\nТеперь рассмотрим другой план:\n\n```text\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n       (actual rows=10000000)\n  -> Hash\n       -> Broadcast Motion\n            -> Seq Scan on user_identity ui\n                 (actual rows=1000)\n```\n\nПредставим, что `calculation_osago` содержит 10 млн строк, а `user_identity` — всего 1000 строк.\n\nЧто делает `Broadcast Motion`?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">Перемещает все строки обеих таблиц на один сегмент.</radio>\n    <radio value=\"b\">Распределяет маленькую таблицу между сегментами, чтобы каждый сегмент получил только часть строк.</radio>\n    <radio value=\"c\">Копирует строки маленькой таблицы на каждый сегмент, участвующий в соединении.</radio>\n    <radio value=\"d\">Сортирует маленькую таблицу перед соединением.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №17: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>\n\nПосле этого сравним `Broadcast Motion` и `Redistribute Motion` и научимся определять, какой из них потенциально выгоднее для конкретного SQL-запроса."
+          ]
+        },
+        "create_time": 1793694850.958126,
+        "id": "2f71bd27-cfbf-4bc3-a233-15a1819c5acb",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "x0f8q0",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-6",
+          "parent_id": "3d86a004-146b-447b-ad45-7f45a068960a",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {}
+        }
+      },
+      "parent": "0f00280f-dffe-4a51-a4a7-ca32a8ae86eb"
+    },
+    "3d0d5205-55b1-4829-89ae-e23b20b419fc": {
+      "id": "3d0d5205-55b1-4829-89ae-e23b20b419fc",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Ответ на вопрос №5 — **B, правильный!**\n\n`Seq Scan`, скорее всего, будет эффективнее, если из 100 миллионов строк нужно получить 80 миллионов.\n\nПочему:\n- `Index Scan` использует индекс для поиска, но затем может потребоваться множество обращений к самой таблице.\n- `Seq Scan` последовательно читает таблицу и проверяет условие для каждой строки.\n- Когда нужно получить большую часть таблицы, последовательное чтение часто обходится дешевле.\n\n**Важный нюанс:** это не абсолютное правило. Оптимизатор учитывает статистику, структуру индекса, распределение данных и стоимость операций.\n\nМы уже разобрали:\n1. `Seq Scan`;\n2. `cost`, `rows`, `width`;\n3. `actual time`, `actual rows`;\n4. расхождения между оценкой и реальностью;\n5. `Index Scan`.\n\nПродолжим с вопроса №6, на котором остановились.\n\nПосмотри на план:\n\n```text\nIndex Scan using idx_user_id on user_identity\n  Index Cond: (user_id = 12345)\n  Filter: (esia_is_authorized = true)\n  Rows Removed by Filter: 950\n```\n\nВ чём разница между `Index Cond` и `Filter`?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Оба условия выполняются одинаково, просто записаны по-разному.</radio>\n    <radio value=\"b\">Index Cond ограничивает поиск по индексу, а Filter дополнительно проверяет найденные строки.</radio>\n    <radio value=\"c\">Filter выполняется до Index Cond.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №6: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791064128.93933,
+        "id": "3d0d5205-55b1-4829-89ae-e23b20b419fc",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "el5qh4",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "e746b86f-b3a7-4018-a83c-c56840cfe9ad",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "bbb21fb8-23d6-4456-80ad-431ea22e7d9f"
+    },
+    "4fa3e2b9-bf52-4633-ac5c-d823bee63dcf": {
+      "id": "4fa3e2b9-bf52-4633-ac5c-d823bee63dcf",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nОтвет D — **99% строк было отброшено дополнительным фильтром.**\n\nРассчитаем:\n\nВсего найдено по индексу:\n\n\\[\n99\\,000 + 1\\,000 = 100\\,000\n\\]\n\nОтброшено:\n\n\\[\n\\frac{99\\,000}{100\\,000}\\times100\\%=99\\%\n\\]\n\nОсталось:\n\n\\[\n\\frac{1\\,000}{100\\,000}\\times100\\%=1\\%\n\\]\n\n### Что мы уже умеем читать\n\nТы освоил основные элементы плана:\n\n| Элемент | Что показывает |\n|---|---|\n| `Seq Scan` | Последовательное чтение таблицы |\n| `Index Scan` | Чтение с использованием индекса |\n| `cost` | Оценочная стоимость операции |\n| `rows` | Ожидаемое количество строк |\n| `actual rows` | Фактическое количество строк |\n| `actual time` | Фактическое время выполнения |\n| `Filter` | Дополнительная фильтрация |\n| `Index Cond` | Условие поиска по индексу |\n| `Rows Removed by Filter` | Количество отброшенных строк |\n\n## Следующий этап — JOIN\n\nТеперь переходим к одной из самых важных частей чтения SQL-планов.\n\nВ Greenplum при соединении больших таблиц особенно важно понимать, какой алгоритм выбрал оптимизатор.\n\nЕсть три основных варианта:\n\n<box border radius=\"lg\" padding={3} gap={3}>\n  **1. Nested Loop**\n  <AsyncImage query=\"nested loop join database execution algorithm diagram\" aspectRatio=\"16:5\" fit=\"contain\"/>\n  <text size=\"sm\" color=\"secondary\">Для каждой строки одной таблицы ищутся совпадения в другой.</text>\n  <divider color=\"subtle\"/>\n  **2. Hash Join**\n  <AsyncImage query=\"hash join database algorithm diagram build probe\" aspectRatio=\"16:5\" fit=\"contain\"/>\n  <text size=\"sm\" color=\"secondary\">По одной таблице строится хеш-таблица, по другой выполняется поиск совпадений.</text>\n  <divider color=\"subtle\"/>\n  **3. Merge Join**\n  <AsyncImage query=\"merge join database execution algorithm diagram\" aspectRatio=\"16:5\" fit=\"contain\"/>\n  <text size=\"sm\" color=\"secondary\">Две отсортированные последовательности объединяются по ключу.</text>\n</box>\n\nНачнём с `Nested Loop`, поскольку его особенно важно уметь распознавать в планах.\n\n### Вопрос № 10\n\nПредставь, что в плане написано:\n\n```text\nNested Loop\n  -> Seq Scan on calculation_osago\n       (actual rows=100000)\n  -> Index Scan using idx_user_id\n       (actual rows=1)\n       Index Cond: (user_id = calculation_osago.user_id)\n```\n\nКак ты думаешь, сколько раз примерно будет выполняться внутренний `Index Scan`, если внешний узел возвращает 100 000 строк?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">1 раз</radio>\n    <radio value=\"b\">100 раз</radio>\n    <radio value=\"c\">100 000 раз</radio>\n    <radio value=\"d\">Зависит только от размера индекса</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №10: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791122094.589639,
+        "id": "4fa3e2b9-bf52-4633-ac5c-d823bee63dcf",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "7ges53",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "b50dc688-8c89-4d94-b630-a90c9375801d",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "ee1ef269-4e73-4e5c-8c0b-1c3cf185532c"
+    },
+    "50ed2027-b2a3-4d52-9c3d-47524adbfd61": {
+      "id": "50ed2027-b2a3-4d52-9c3d-47524adbfd61",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Хорошо"
+          ]
+        },
+        "create_time": 1791488475.622,
+        "id": "50ed2027-b2a3-4d52-9c3d-47524adbfd61"
+      },
+      "parent": "71573020-c46a-4362-ac8b-ae2ab0dab960"
+    },
+    "55604d48-795d-48fc-949f-38b689ce6790": {
+      "id": "55604d48-795d-48fc-949f-38b689ce6790",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "b"
+          ]
+        },
+        "create_time": 1791489492.031,
+        "id": "55604d48-795d-48fc-949f-38b689ce6790"
+      },
+      "parent": "cc272b7d-a564-45e1-9855-e0f48f1b3b3d"
+    },
+    "57e39d0a-6bf9-450e-9f35-583bda82f1a8": {
+      "id": "57e39d0a-6bf9-450e-9f35-583bda82f1a8",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"danger\"><icon name=\"x-circle\" size=\"xs\" inline/> Неверно</badge>\n\nПравильный ответ: **C — `Broadcast Motion` копирует строки маленькой таблицы на каждый сегмент, участвующий в соединении.**\n\nРазберём подробнее.\n\n## 1. Как работает Broadcast Motion\n\nУ нас есть две таблицы:\n\n- `calculation_osago` — 10 млн строк.\n- `user_identity` — 1000 строк.\n\nПредположим, что Greenplum использует три сегмента.\n\nПри `Broadcast Motion` Greenplum отправляет **все 1000 строк `user_identity` на каждый сегмент**, чтобы соединение можно было выполнить локально.\n\n<box border radius=\"lg\" padding={3} gap={3}>\n  <box background=\"surface-secondary\" radius=\"md\" padding={3} align=\"center\" gap={1}>\n    **user_identity**\n    <title size=\"xl\" tabularNums>1 000 строк</title>\n    <text color=\"secondary\" size=\"xs\">Исходный набор данных</text>\n  </box>\n  <row justify=\"center\">\n    <svg viewBox=\"0 0 320 68\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n      {#each [54,160,266] as x}\n        <path d={`M160 2 V22 H${x} V57`} stroke=\"#0D9488\" strokeWidth={2} fill=\"none\" strokeLinecap=\"round\"/>\n        <path d={`M${x-5} 51 L${x} 59 L${x+5} 51`} stroke=\"#0D9488\" strokeWidth={2} fill=\"none\" strokeLinejoin=\"round\"/>\n      {/each}\n    </svg>\n  </row>\n  <grid columns={3} gap={2}>\n    {#each [1,2,3] as s}\n      <grid-item>\n        <box background=\"surface-secondary\" radius=\"md\" padding={2} gap={1} align=\"center\">\n          <text weight=\"medium\" size=\"xs\">Segment {s}</text>\n          <title size=\"lg\" color=\"success\" tabularNums>1 000</title>\n          <text size=\"3xs\" color=\"secondary\">строк identity</text>\n          <divider color=\"subtle\"/>\n          <text size=\"xs\" weight=\"medium\">Локальный JOIN</text>\n        </box>\n      </grid-item>\n    {/each}\n  </grid>\n  <caption>Каждый сегмент получает полную копию маленькой таблицы, а не отдельную часть.</caption>\n</box>\n\nВ результате на трёх сегментах будет по 1000 строк `user_identity`, то есть суммарно 3000 копий строк.\n\nЭто позволяет избежать перераспределения большой таблицы `calculation_osago`.\n\n## 2. Чем Broadcast отличается от Redistribute?\n\n| Операция | Что происходит |\n|---|---|\n| `Redistribute Motion` | Каждая строка направляется на сегмент согласно хешу ключа распределения |\n| `Broadcast Motion` | Каждая строка копируется на все целевые сегменты |\n\nНапример, при 10 сегментах:\n\n- `Broadcast` для 1000 строк создаёт 10 000 доставленных копий строк.\n- `Redistribute` для 1000 строк направляет каждую исходную строку на один целевой сегмент.\n\nПоэтому **Broadcast обычно выгоден для небольших наборов данных**, особенно если позволяет избежать перемещения большой таблицы.\n\nНо если транслировать 10 млн строк на 10 сегментов, объём передаваемых данных может стать огромным.\n\n---\n\n## 3. Вопрос №18 — выбираем Motion\n\nПредставим две таблицы:\n\n| Таблица | Количество строк |\n|---|---:|\n| `calculation_osago` | 100 000 000 |\n| `user_identity` | 5 000 |\n\nОни распределены по разным ключам, и для выполнения `JOIN` необходимо перемещение данных.\n\nКакой вариант, скорее всего, будет эффективнее, если строки имеют сопоставимый размер?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">Broadcast Motion для таблицы calculation_osago.</radio>\n    <radio value=\"b\">Redistribute Motion для обеих таблиц.</radio>\n    <radio value=\"c\">Broadcast Motion для таблицы user_identity.</radio>\n    <radio value=\"d\">Gather Motion для обеих таблиц на координатор.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №18: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1793695508.511527,
+        "id": "57e39d0a-6bf9-450e-9f35-583bda82f1a8",
+        "metadata": {
+          "content_references": [],
+          "model_slug": "gpt-6",
+          "parent_id": "7aa0d83b-a8de-4145-8b0d-3cc74ed5daa9",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {}
+        }
+      },
+      "parent": "8f5fbbef-46f4-4f6f-8026-242ae446532c"
+    },
+    "5a1e56d4-5088-4f7d-a7af-f935c0e75394": {
+      "id": "5a1e56d4-5088-4f7d-a7af-f935c0e75394",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Тогда продолжаем с `Nested Loop`.\n\nРассмотрим план:\n\n```text\nNested Loop\n  -> Seq Scan on table_a\n       (actual rows=10000)\n  -> Index Scan using idx_b\n       (actual rows=5 loops=10000)\n```\n\nЗдесь важно не перепутать `actual rows` и `loops`.\n\nВнутренний `Index Scan`:\n\n```text\nactual rows=5\nloops=10000\n```\n\nозначает: за один запуск он в среднем возвращал 5 строк, а запускался 10 000 раз.\n\nПоэтому общее количество строк, возвращённых внутренним узлом за все запуски, примерно:\n\n```text\n5 × 10000 = 50000\n```\n\nА теперь вопрос №11:\n\nЕсли внутренний узел имеет:\n\n```text\nactual rows=20\nloops=500000\n```\n\nпримерно сколько строк он вернул суммарно за все свои запуски?\n\nA. 20 000\n\nB. 500 000\n\nC. 10 000 000\n\nD. 25 000 000\n\n"
+          ]
+        },
+        "create_time": 1791488476.747897,
+        "id": "5a1e56d4-5088-4f7d-a7af-f935c0e75394",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "bffcq2",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "y9d9da",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "7zciqs",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "af4dpm",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "7054cd3b-cd56-47a7-8f78-ae903de21f76",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "50ed2027-b2a3-4d52-9c3d-47524adbfd61"
+    },
+    "6114bc50-1b0a-4294-a0a6-e98c51c6c418": {
+      "id": "6114bc50-1b0a-4294-a0a6-e98c51c6c418",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Правильно. **C — 10 000 000.**\n\nРасчёт простой:\n\n```text\nactual rows = 20\nloops       = 500 000\n```\n\nЗначит:\n\n```text\n20 × 500 000 = 10 000 000\n```\n\nТо есть внутренний узел в сумме вернул около 10 млн строк за все свои запуски.\n\nЗдесь есть важный момент для чтения `EXPLAIN ANALYZE`:\n\n```text\n(actual rows=20 loops=500000)\n```\n\n`actual rows=20` — **за один запуск**.\n\n`loops=500000` — **сколько раз узел запускался**.\n\nПоэтому при анализе `Nested Loop` полезно мысленно считать:\n\n```text\nработа узла ≈ actual rows × loops\n```\n\nНо это именно способ оценить объём обработанных результатов, а не универсальная формула времени выполнения.\n\nТеперь посмотрим, почему `Nested Loop` иногда становится очень дорогим.\n\nДопустим:\n\n```text\nNested Loop\n  -> Seq Scan on users\n       (actual rows=1000000)\n  -> Index Scan on calculation_osago\n       (actual rows=1 loops=1000000)\n```\n\nВнутренний поиск выполняется **миллион раз**.\n\nДаже если один поиск очень быстрый, миллион повторений может дать существенное время выполнения.\n\nСледующий вопрос №12:\n\nКакой из этих планов потенциально выглядит более подозрительно с точки зрения производительности?\n\n**A**\n\n```text\nNested Loop\n  -> Seq Scan\n       (actual rows=100)\n  -> Index Scan\n       (actual rows=1 loops=100)\n```\n\n**B**\n\n```text\nNested Loop\n  -> Seq Scan\n       (actual rows=5000000)\n  -> Index Scan\n       (actual rows=1 loops=5000000)\n```\n\n**C**\n\nОба одинаково подозрительны, потому что используется `Nested Loop`.\n\n**D**\n\nНельзя определить, потому что `Nested Loop` всегда работает одинаково."
+          ]
+        },
+        "create_time": 1791488556.748874,
+        "id": "6114bc50-1b0a-4294-a0a6-e98c51c6c418",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "guna5y",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "d3p8s6",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "xaaip0",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "a84ud1",
+              "preview_language": null,
+              "previewable": false
+            },
+            "4": {
+              "edited": false,
+              "id": "zs2foe",
+              "preview_language": null,
+              "previewable": false
+            },
+            "5": {
+              "edited": false,
+              "id": "pfkrz9",
+              "preview_language": null,
+              "previewable": false
+            },
+            "6": {
+              "edited": false,
+              "id": "of5c51",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "13a85d0d-9067-4945-8605-279895eee692",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "d48cf61e-5e4e-406d-8780-9d05d387c45b"
+    },
+    "619238a5-c9b4-4d28-8b79-b2f2a5b74c8b": {
+      "id": "619238a5-c9b4-4d28-8b79-b2f2a5b74c8b",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ B — оптимизатор занизил оценку в 50 раз.**\n\nСравниваем:\n\n| Показатель | Значение |\n|---|---:|\n| Ожидалось (`rows`) | 10 000 |\n| Фактически (`actual rows`) | 500 000 |\n| Расхождение | 50 раз |\n\nОптимизатор рассчитывал получить 10 тысяч строк, но получил 500 тысяч.\n\n### Почему это проблема?\n\nПредставь, что дальше в запросе идёт JOIN:\n\n```sql\nSELECT *\nFROM calculation_osago co\nJOIN user_identity ui\n    ON co.user_id = ui.user_id\nWHERE co.calculation_type = 'osago_search';\n```\n\nЕсли оптимизатор недооценивает количество строк в `calculation_osago`, он может выбрать неудачный алгоритм соединения.\n\nНапример, вместо `Hash Join` выбрать `Nested Loop`, который при большом количестве строк может оказаться значительно медленнее.\n\nЭто не означает, что любой `Nested Loop` плохой. Важно учитывать объём данных и стоимость выполнения.\n\n---\n\n## Закрепим ещё один важный момент\n\nПосмотри на эту часть:\n\n```text\n(actual time=0.100..1500.000 rows=500000 width=400)\n```\n\nЗдесь `actual time` измеряется в миллисекундах.\n\n- `0.100` — время до получения первой строки.\n- `1500.000` — время до получения последней строки.\n\nТо есть операция заняла приблизительно 1,5 секунды.\n\nНо есть нюанс: при параллельном выполнении Greenplum нельзя просто складывать или сравнивать времена всех узлов как независимые последовательные операции.\n\n---\n\n### Вопрос № 4\n\nВ плане видим:\n\n```text\n(actual time=10.000..5000.000 rows=100000)\n```\n\nКак правильно прочитать `actual time`?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Операция выполнялась 10 секунд.</radio>\n    <radio value=\"b\">Первая строка появилась через 10 миллисекунд, последняя — через 5000 миллисекунд.</radio>\n    <radio value=\"c\">Операция выполнялась 5000 секунд.</radio>\n    <radio value=\"d\">Это стоимость операции, а не время.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №4: \"+a+\". Проверь.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791063772.044455,
+        "id": "619238a5-c9b4-4d28-8b79-b2f2a5b74c8b",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "z3f3s0",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "1d40u6",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "k22bw8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "3f2c0955-1b98-4052-ab36-59cff4163218",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {
+            "root": {
+              "a": "b"
+            }
+          }
+        }
+      },
+      "parent": "bbb21230-07b3-4237-82ab-0ac2e48e7384"
+    },
+    "6af5c8df-8e2e-467f-8574-996b427a4736": {
+      "id": "6af5c8df-8e2e-467f-8574-996b427a4736",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Правильно. **B**.\n\nВо втором варианте внутренний `Index Scan` запускается примерно **5 миллионов раз**:\n\n```text\nactual rows = 1\nloops       = 5 000 000\n```\n\nТо есть потенциально выполняется около 5 млн отдельных поисков.\n\nВ первом:\n\n```text\nactual rows = 1\nloops       = 100\n```\n\nВсего около 100 поисков.\n\nПри этом важное уточнение: **сам `Nested Loop` не является плохим оператором**. Если внешняя таблица маленькая, он может быть очень эффективным:\n\n```text\n100 строк × быстрый Index Scan\n```\n\nможет работать отлично.\n\nА вот:\n\n```text\n5 000 000 строк × Index Scan\n```\n\nуже выглядит подозрительно.\n\nТеперь введём ещё один важный оператор — `Hash Join`. Он особенно часто встречается в аналитических запросах.\n\nУсловно он работает так:\n\n```text\nмаленькая таблица\n      ↓\nстроим hash table\n      ↓\nбольшая таблица\n      ↓\nищем совпадения в hash table\n```\n\nНапример:\n\n```text\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n       (actual rows=10000000)\n  -> Hash\n       -> Seq Scan on user_identity ui\n            (actual rows=1000000)\n```\n\nВ отличие от `Nested Loop`, здесь мы не делаем поиск в `user_identity` заново для каждой из 10 млн строк `calculation_osago`.\n\nСначала строим хеш по одной стороне, затем пробегаем другую сторону.\n\nВопрос №13:\n\nПочему в таком случае `Hash Join` потенциально может быть значительно эффективнее `Nested Loop`?\n\nA. Потому что `Hash Join` вообще не читает таблицы.\n\nB. Потому что `Hash Join` не требует выполнять поиск второй таблицы отдельно для каждой строки первой таблицы.\n\nC. Потому что `Hash Join` всегда использует индекс.\n\nD. Потому что `Hash Join` всегда работает в один поток."
+          ]
+        },
+        "create_time": 1791488707.334859,
+        "id": "6af5c8df-8e2e-467f-8574-996b427a4736",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nrmwr2",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "pd89jm",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "nvq6ik",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "st2mfl",
+              "preview_language": null,
+              "previewable": false
+            },
+            "4": {
+              "edited": false,
+              "id": "zgi6g1",
+              "preview_language": null,
+              "previewable": false
+            },
+            "5": {
+              "edited": false,
+              "id": "ju057t",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "078a2ce6-2fd2-43ff-9a4d-9edce72559b0",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "94932d40-6892-40be-8366-9073bc5f88fb"
+    },
+    "6bafa4da-71ae-469e-9240-7239765ab6ef": {
+      "id": "6bafa4da-71ae-469e-9240-7239765ab6ef",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "b"
+          ]
+        },
+        "create_time": 1791489235.628,
+        "id": "6bafa4da-71ae-469e-9240-7239765ab6ef"
+      },
+      "parent": "6af5c8df-8e2e-467f-8574-996b427a4736"
+    },
+    "71573020-c46a-4362-ac8b-ae2ab0dab960": {
+      "id": "71573020-c46a-4362-ac8b-ae2ab0dab960",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Неверно.\n\nПравильный ответ: **C — примерно 100 000 раз**.\n\nПосмотрим на структуру:\n\n```text\nNested Loop\n  -> Seq Scan on calculation_osago\n       (actual rows=100000)\n  -> Index Scan using idx_user_id\n       (actual rows=1)\n       Index Cond: (user_id = calculation_osago.user_id)\n```\n\n`Nested Loop` работает примерно так:\n\n```text\nдля каждой строки calculation_osago:\n    найти соответствующие строки в другой таблице\n```\n\nТо есть:\n\n```text\ncalculation_osago → 100 000 строк\n                       ↓\n                Index Scan\n                       ↓\n                  1 раз\n```\n\nПолучается:\n\n```text\n100 000 внешних строк\n×\n1 запуск внутреннего Index Scan для каждой\n=\n≈ 100 000 запусков\n```\n\nИменно поэтому `Nested Loop` может стать проблемой, когда внешний набор данных большой.\n\nНапример, если будет:\n\n```text\nactual rows=10\n```\n\nвнешнего узла — внутренний поиск выполнится примерно 10 раз.\n\nЕсли:\n\n```text\nactual rows=10000000\n```\n\n— потенциально около 10 млн раз.\n\nНо здесь есть важная тонкость: в реальном `EXPLAIN ANALYZE` PostgreSQL/Greenplum часто показывает у узла параметр `loops`, который позволяет увидеть фактическое число выполнений. Поэтому мы не должны всегда вручную выводить количество запусков только из `actual rows`.\n\nНапример:\n\n```text\nIndex Scan using idx_user_id\n  (actual time=0.01..0.02 rows=1 loops=100000)\n```\n\nВот здесь `loops=100000` прямо говорит: узел фактически выполнялся 100 000 раз.\n\n### Главное, что стоит запомнить\n\nДля `Nested Loop` всегда задавай себе вопрос:\n\n**«Сколько раз запускается внутренний узел?»**\n\nИ второй вопрос:\n\n**«Сколько строк обрабатывается за один такой запуск?»**\n\nЕсли видишь что-то вроде:\n\n```text\nloops=500000\nactual rows=20\n```\n\nэто уже повод внимательно посмотреть на стоимость этого узла.\n\n---\n\nСледующий вопрос будет чуть интереснее: научимся по `Nested Loop` примерно оценивать объём работы и находить потенциальное узкое место."
+          ]
+        },
+        "create_time": 1791488313.608428,
+        "id": "71573020-c46a-4362-ac8b-ae2ab0dab960",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "kim3bt",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "agsp5r",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "f9jwhy",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "ebybiz",
+              "preview_language": null,
+              "previewable": false
+            },
+            "4": {
+              "edited": false,
+              "id": "zlpwqk",
+              "preview_language": null,
+              "previewable": false
+            },
+            "5": {
+              "edited": false,
+              "id": "qh15yz",
+              "preview_language": null,
+              "previewable": false
+            },
+            "6": {
+              "edited": false,
+              "id": "s1vywf",
+              "preview_language": null,
+              "previewable": false
+            },
+            "7": {
+              "edited": false,
+              "id": "qttoqm",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "ad43f02b-7e8b-4593-9f3f-194682283458",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "2f7051f7-0761-4c47-8a38-52e54dde6ad0"
+    },
+    "7a41e8b6-c4cf-48f3-92ae-c744491a2088": {
+      "id": "7a41e8b6-c4cf-48f3-92ae-c744491a2088",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Переходим к `Merge Join`, а затем к `Motion` в Greenplum.\n\n`Merge Join` работает с двумя потоками данных, отсортированными по ключу соединения. Условно:\n\n```text\nтаблица A          таблица B\n   ↓                  ↓\n сортировка          сортировка\n   ↓                  ↓\n        Merge Join\n            ↓\n         результат\n```\n\nНапример:\n\n```text\nMerge Join\n  Merge Cond: (a.user_id = b.user_id)\n  -> Sort\n       -> Seq Scan on table_a\n  -> Sort\n       -> Seq Scan on table_b\n```\n\nЗдесь обе таблицы сначала сортируются по `user_id`, после чего `Merge Join` сопоставляет их.\n\nПочему это может быть дорого? Потому что `Sort` на больших объёмах данных может потребовать много CPU и памяти, а при нехватке памяти — обращения к диску.\n\nНо `Merge Join` не обязательно плохой. Если данные уже отсортированы или сортировка нужна для другой части запроса, он может быть вполне эффективным.\n\nТеперь закрепим различия:\n\n```text\nNested Loop\n→ берём строку из A\n→ ищем совпадение в B\n→ повторяем\n\nHash Join\n→ строим hash по одной стороне\n→ проходим другую сторону\n→ ищем совпадения в hash\n\nMerge Join\n→ получаем отсортированные A и B\n→ последовательно сопоставляем их\n```\n\n### Вопрос №15\n\nПосмотри на план:\n\n```text\nMerge Join\n  Merge Cond: (a.user_id = b.user_id)\n  -> Sort\n       -> Seq Scan on table_a\n  -> Sort\n       -> Seq Scan on table_b\n```\n\nЧто является потенциально дорогой частью этого плана при очень больших таблицах?\n\nA. `Merge Join`, потому что он всегда самый медленный JOIN.\n\nB. `Sort`, потому что перед соединением необходимо отсортировать большие объёмы данных.\n\nC. `Seq Scan`, потому что последовательное чтение всегда плохо.\n\nD. `Merge Cond`, потому что сравнение `user_id` занимает много времени."
+          ]
+        },
+        "create_time": 1791489778.34267,
+        "id": "7a41e8b6-c4cf-48f3-92ae-c744491a2088",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "8k10a9",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "xe64x2",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "cqyiit",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "l8410n",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "a7948985-7431-4508-9615-74da26ccb763",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "966b0efd-e372-46aa-bd47-989eaf247e0e"
+    },
+    "7fbe86ed-f33c-4c1c-a40d-95348901f267": {
+      "id": "7fbe86ed-f33c-4c1c-a40d-95348901f267",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №21: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1794577076.929,
+        "id": "7fbe86ed-f33c-4c1c-a40d-95348901f267"
+      },
+      "parent": "1b95e132-af88-4ac3-b6e8-ebd5d0dffeea"
+    },
+    "8c193ffc-dd45-46f1-b0fc-abfb85ddf1ef": {
+      "id": "8c193ffc-dd45-46f1-b0fc-abfb85ddf1ef",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nРазберём ещё раз:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..25000.00 rows=500000 width=400)\n```\n\nТвоя интерпретация верна:\n\n- **Seq Scan** — база планирует последовательно сканировать таблицу.\n- **cost=0.00..25000.00** — оценочная стоимость получения первой и всех строк. Это не время выполнения.\n- **rows=500000** — оптимизатор ожидает получить около 500 000 строк.\n- **width=400** — средний предполагаемый размер одной строки составляет 400 байт.\n\nОбрати внимание на важную деталь: `rows=500000` — это количество строк, которое операция должна вернуть, а не обязательно количество строк, которое она прочитает.\n\nНапример, если у нас будет:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..25000.00 rows=500000 width=400)\n  Filter: (calculation_type = 'osago_search')\n```\n\nБаза может прочитать 10 миллионов строк, но вернуть только 500 тысяч, подходящих под фильтр.\n\n**Это различие принципиально важно для оптимизации.**\n\n---\n\n## Следующий шаг: Filter и фактическое количество строк\n\nПосмотрим на условный результат `EXPLAIN ANALYZE`:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..25000.00 rows=500000 width=400)\n  (actual time=0.050..1200.000 rows=200000 width=400)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 9800000\n```\n\nЗдесь появились новые показатели:\n\n| Показатель | Значение | Что означает |\n|---|---:|---|\n| actual time | 0.050..1200.000 | Время до первой и последней строки |\n| actual rows | 200 000 | Фактически возвращено строк |\n| Rows Removed by Filter | 9 800 000 | Строк отброшено фильтром |\n\nПолучается, база прочитала примерно 10 миллионов строк, но вернула только 200 тысяч.\n\nИ вот здесь возникает интересный вопрос.\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  **Вопрос № 2**\n\n  Оптимизатор ожидал 500 000 строк, а фактически получил 200 000.\n\n  Что можно сказать об оценке оптимизатора?\n\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Оптимизатор занизил количество строк.</radio>\n    <radio value=\"b\">Оптимизатор завысил количество строк.</radio>\n    <radio value=\"c\">Оптимизатор оценил количество абсолютно точно.</radio>\n    <radio value=\"d\">По этим данным невозможно сравнить оценку с реальностью.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №2: \"+a+\". Проверь.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1790778789.272644,
+        "id": "8c193ffc-dd45-46f1-b0fc-abfb85ddf1ef",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "qcic6t",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "55mblj",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "0kxyx8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "eb6548d9-7d25-42ed-b163-2514fac48a84",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {
+            "root": {
+              "a": "d"
+            }
+          }
+        }
+      },
+      "parent": "c7a3ca26-d5c7-4f22-b526-99b854de2f6b"
+    },
+    "8f5fbbef-46f4-4f6f-8026-242ae446532c": {
+      "id": "8f5fbbef-46f4-4f6f-8026-242ae446532c",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №17: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1793695503.847,
+        "id": "8f5fbbef-46f4-4f6f-8026-242ae446532c"
+      },
+      "parent": "2f71bd27-cfbf-4bc3-a233-15a1819c5acb"
+    },
+    "917ba996-c8d2-412f-b0a7-f4f754f6058d": {
+      "id": "917ba996-c8d2-412f-b0a7-f4f754f6058d",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"danger\">Неверно</badge>\n\nПравильный ответ: **B — оптимизатор завысил количество строк.**\n\nОбъясню.\n\nВ плане у нас есть два показателя:\n\n```text\nrows=500000\nactual rows=200000\n```\n\nПервый — прогноз оптимизатора, второй — фактический результат выполнения.\n\nСравниваем:\n\n| Показатель | Строки |\n|---|---:|\n| Ожидалось | 500 000 |\n| Получено | 200 000 |\n| Разница | 300 000 |\n\nОптимизатор ожидал получить на 300 тысяч строк больше, чем получилось.\n\nТо есть он завысил оценку в 2,5 раза.\n\n### Почему это важно?\n\nПредставь, что оптимизатор выбирает способ соединения двух таблиц.\n\nЕсли он считает, что первая таблица вернёт 500 тысяч строк, он может выбрать один алгоритм JOIN.\n\nНо если фактически возвращается только 200 тысяч, другой алгоритм мог бы оказаться эффективнее.\n\nПоэтому большие расхождения между `rows` и `actual rows` могут указывать на проблемы со статистикой или оценкой селективности фильтров.\n\n**Запомни правило:**\n\n- `rows > actual rows` — оптимизатор завысил оценку.\n- `rows < actual rows` — оптимизатор занизил оценку.\n- Чем сильнее расхождение, тем внимательнее нужно изучить этот узел плана.\n\n---\n\n### Небольшое уточнение по Greenplum\n\nВ Greenplum показатели `actual rows` и `actual time` нужно интерпретировать с учётом параллельного выполнения на сегментах. В некоторых планах значения могут отображать средние показатели по сегментам, а не суммарные значения.\n\nЭто особенно важно, когда будем разбирать `Motion`.\n\n### Вопрос № 3\n\nДопустим, в плане:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..25000.00 rows=10000 width=400)\n  (actual time=0.100..1500.000 rows=500000 width=400)\n```\n\nЧто произошло?\n\nA. Оптимизатор завысил оценку в 50 раз.\n\nB. Оптимизатор занизил оценку в 50 раз.\n\nC. Запрос выполнялся 500 секунд.\n\nD. База прочитала только 10 000 строк."
+          ]
+        },
+        "create_time": 1791056814.02708,
+        "id": "917ba996-c8d2-412f-b0a7-f4f754f6058d",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "8ov4ok",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "75gzi1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "d1a47de8-601e-471a-b67e-3b3363e9868c",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "bbb21541-6142-41be-874b-34b2d9cf4f5b"
+    },
+    "92395fc9-54f6-4623-b564-d5d385a90924": {
+      "id": "92395fc9-54f6-4623-b564-d5d385a90924",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №20: a. Проверь и объясни."
+          ]
+        },
+        "create_time": 1793696170.797,
+        "id": "92395fc9-54f6-4623-b564-d5d385a90924"
+      },
+      "parent": "bfc0eb28-f353-44e5-b18b-e6c8842bcb39"
+    },
+    "94932d40-6892-40be-8366-9073bc5f88fb": {
+      "id": "94932d40-6892-40be-8366-9073bc5f88fb",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "B"
+          ]
+        },
+        "create_time": 1791488706.079,
+        "id": "94932d40-6892-40be-8366-9073bc5f88fb"
+      },
+      "parent": "6114bc50-1b0a-4294-a0a6-e98c51c6c418"
+    },
+    "94a0cad5-69ca-45df-9358-24839afaac91": {
+      "id": "94a0cad5-69ca-45df-9358-24839afaac91",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nОтвет B — именно так.\n\n```text\n(actual time=10.000..5000.000 rows=100000)\n```\n\nРасшифровка:\n\n- `10.000` — первая строка получена через 10 миллисекунд.\n- `5000.000` — последняя строка получена через 5000 миллисекунд (5 секунд).\n- `100000` — фактически возвращено 100 000 строк.\n\n### Важный нюанс\n\n`actual time` — это не обязательно время, которое мы увидим в DBeaver в качестве общего времени выполнения запроса.\n\nНапример, запрос может содержать несколько последовательных операций:\n\n```text\nHash Join (actual time=100..5000)\n  -> Seq Scan (actual time=10..2000)\n  -> Hash (actual time=50..500)\n       -> Seq Scan (actual time=5..400)\n```\n\nВложенные операции входят в общее время родительских операций. Поэтому складывать времена всех узлов нельзя.\n\nКроме того, в Greenplum при параллельном выполнении есть особенности измерения времени и количества строк на сегментах.\n\n---\n\n## Следующая тема — Filter и Index Scan\n\nТеперь перейдём к вопросу, который особенно полезен при оптимизации запросов к большим таблицам.\n\nДопустим, у нас есть два варианта плана.\n\n**Вариант 1:**\n\n```text\nSeq Scan on calculation_osago\n  Filter: (user_id = 12345)\n```\n\n**Вариант 2:**\n\n```text\nIndex Scan using idx_user_id\n  Index Cond: (user_id = 12345)\n```\n\nВ первом случае база последовательно читает таблицу и проверяет `user_id`.\n\nВо втором — использует индекс для поиска подходящих строк.\n\nНо это не означает, что `Index Scan` всегда быстрее `Seq Scan`.\n\n**Вопрос № 5.**\n\nПредставь, что в таблице 100 миллионов строк, а условие фильтрации возвращает 80 миллионов.\n\nКакой способ чтения, скорее всего, будет эффективнее?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Index Scan, потому что индекс всегда быстрее.</radio>\n    <radio value=\"b\">Seq Scan, потому что нужно получить большую часть таблицы.</radio>\n    <radio value=\"c\">Оба варианта всегда одинаковы.</radio>\n    <radio value=\"d\">Нельзя определить, потому что неизвестен размер индекса.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №5: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791063895.309475,
+        "id": "94a0cad5-69ca-45df-9358-24839afaac91",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "g26jf3",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "njdcq9",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "6okzek",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "mfon2i",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "346c3795-2e9d-4bf8-916d-fc42767210ee",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {
+            "root": {
+              "a": "b"
+            }
+          }
+        }
+      },
+      "parent": "bbb210c9-532c-4eea-b5a8-38fb7f987457"
+    },
+    "966b0efd-e372-46aa-bd47-989eaf247e0e": {
+      "id": "966b0efd-e372-46aa-bd47-989eaf247e0e",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Да"
+          ]
+        },
+        "create_time": 1791489775.954,
+        "id": "966b0efd-e372-46aa-bd47-989eaf247e0e"
+      },
+      "parent": "05edc277-9326-4cad-b7c2-b74dc1da4445"
+    },
+    "af820fa3-8bab-45a5-a8b2-e0a4c7150169": {
+      "id": "af820fa3-8bab-45a5-a8b2-e0a4c7150169",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "b"
+          ]
+        },
+        "create_time": 1791489951.376,
+        "id": "af820fa3-8bab-45a5-a8b2-e0a4c7150169"
+      },
+      "parent": "7a41e8b6-c4cf-48f3-92ae-c744491a2088"
+    },
+    "afbd97ad-9d72-48aa-99cb-c3507e89bf65": {
+      "id": "afbd97ad-9d72-48aa-99cb-c3507e89bf65",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nОтвет B — база проверила около 10 млн строк, из которых 100 тысяч прошли фильтр.\n\nРазберём план:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..50000.00 rows=100000 width=300)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 9900000\n```\n\nЗдесь:\n\n- `Seq Scan` — последовательное сканирование таблицы.\n- `rows=100000` — оптимизатор ожидает получить 100 тысяч строк.\n- `Filter` — условие, которому должны соответствовать строки.\n- `Rows Removed by Filter: 9900000` — 9,9 млн строк отброшено фильтром.\n\nСледовательно:\n\n\\[\n9\\,900\\,000 + 100\\,000 = 10\\,000\\,000\n\\]\n\nБаза проверила примерно 10 млн строк и вернула 100 тысяч.\n\n### Почему это важно для оптимизации?\n\nПосмотри на долю отфильтрованных строк:\n\n\\[\n\\frac{9\\,900\\,000}{10\\,000\\,000}\\times100\\%=99\\%\n\\]\n\nТо есть 99% прочитанных строк оказались ненужными.\n\nЭто повод задуматься: можно ли ускорить фильтрацию?\n\nНапример:\n- использовать индекс, если он применим и поддерживается для конкретной таблицы;\n- уменьшить объём читаемых данных за счёт ограничения периода;\n- проверить, корректно ли обновлена статистика;\n- проверить, можно ли выполнить фильтрацию раньше.\n\nНо помни: сам по себе факт, что отброшено 99% строк, ещё не доказывает, что `Seq Scan` выбран неправильно.\n\n---\n\n## Переходим к следующей важной теме — Filter vs Index Cond\n\nЭто одно из ключевых различий при чтении планов.\n\nПосмотри на два варианта.\n\n**Вариант А:**\n\n```text\nIndex Scan using idx_user_id\n  Index Cond: (user_id = 12345)\n```\n\n**Вариант Б:**\n\n```text\nIndex Scan using idx_user_id\n  Filter: (calculation_type = 'osago_search')\n```\n\nВ обоих случаях используется индекс, но условия работают по-разному.\n\n`Index Cond` — условие, которое применяется непосредственно при поиске по индексу.\n\n`Filter` — дополнительное условие, проверяемое для найденных строк.\n\nНапример, индекс может находить все записи по `user_id`, а затем база дополнительно проверять `calculation_type`.\n\n**Вопрос № 7.**\n\nЕсли в плане написано:\n\n```text\nIndex Scan using idx_user_id\n  Index Cond: (user_id = 12345)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 5000\n```\n\nЧто означает `Rows Removed by Filter: 5000`?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">Индекс не смог найти 5000 записей.</radio>\n    <radio value=\"b\">После поиска по индексу 5000 строк не прошли дополнительный фильтр.</radio>\n    <radio value=\"c\">База прочитала всю таблицу и отбросила 5000 строк.</radio>\n    <radio value=\"d\">Из-за ошибки индекса 5000 строк потерялись.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №7: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791121436.139493,
+        "id": "afbd97ad-9d72-48aa-99cb-c3507e89bf65",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "7hpesr",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "0kr6sz",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "j9jocx",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "yhvnf1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "3f31bef2-a0bf-4ee7-a285-d1f975bf11c6",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "2390a196-eb2f-4ec6-aea3-d8a1403d5c37"
+    },
+    "bac7eb3c-0779-40b8-918e-b20b033a4b40": {
+      "id": "bac7eb3c-0779-40b8-918e-b20b033a4b40",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ B — `Redistribute Motion`.** Именно этот узел стоит исследовать в первую очередь.\n\n## 1. Разберём план\n\n```text\nHash Join\n  (actual time=500..15000 rows=100000)\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n       (actual time=0..3000 rows=10000000)\n  -> Hash\n       (actual time=0..11000 rows=1000000)\n       -> Redistribute Motion\n            (actual time=100..10000 rows=1000000)\n            -> Seq Scan on user_identity ui\n                 (actual time=0..1000 rows=1000000)\n```\n\nСравним показатели:\n\n| Оператор | Время до последней строки |\n|---|---:|\n| `Seq Scan calculation_osago` | 3 сек. |\n| `Seq Scan user_identity` | 1 сек. |\n| `Redistribute Motion` | 10 сек. |\n| `Hash` | 11 сек. |\n| `Hash Join` | 15 сек. |\n\nОбрати внимание: `Redistribute Motion` передаёт всего 1 млн строк, но завершает работу значительно позже, чем `Seq Scan`, который читает 10 млн строк.\n\nЭто сигнал, что **перемещение данных может быть одним из основных ограничений производительности**.\n\n## 2. Почему Redistribute Motion может работать медленно?\n\nВ Greenplum есть несколько распространённых причин.\n\n**Первая — большой объём передаваемых данных.** Даже миллион строк может занимать несколько гигабайт, если строки широкие.\n\n**Вторая — перекос распределения (Data Skew).** Например, если большая часть строк имеет одинаковый `user_id`, они могут попасть на один сегмент.\n\n**Третья — сетевые затраты.** Передача данных между сегментами требует времени.\n\n**Четвёртая — ожидание других операторов.** Время `Motion` может включать ожидание отправителя или получателя, поэтому 10 секунд не обязательно означают 10 секунд исключительно сетевой передачи.\n\nИменно поэтому мы не можем просто вычесть время `Seq Scan` из времени `Redistribute Motion` и объявить разницу чистыми сетевыми затратами.\n\n---\n\n## 3. Как проверить проблему на практике?\n\nПредположим, у тебя есть запрос:\n\n```sql\nEXPLAIN ANALYZE\nSELECT\n    co.partner_name\n    ,COUNT(*) AS calculations\nFROM mart.calculation_osago co\nJOIN mart.user_identity ui\n    ON co.user_id = ui.user_id\nWHERE co.calculation_datetime >= '2026-10-01'\n    AND co.calculation_datetime < '2026-11-01'\nGROUP BY co.partner_name;\n```\n\nЕсли в плане обнаружен дорогой `Redistribute Motion`, стоит проверить:\n\n- По каким ключам распределены обе таблицы.\n- Сколько строк и байт проходит через `Motion`.\n- Есть ли перекос по сегментам.\n- Можно ли уменьшить объём данных до соединения.\n- Корректны ли оценки оптимизатора.\n\nНе стоит сразу менять `DISTRIBUTED BY`: это решение влияет на другие запросы, использующие таблицу.\n\n---\n\n## Вопрос №22 — Data Skew\n\nТеперь разберём одну из самых важных проблем Greenplum — неравномерное распределение данных.\n\nПредставь, что после `Redistribute Motion` строки распределились следующим образом:\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  **Количество строк на сегментах**\n  <Chart content={{\"chartType\":\"bar\",\"meta\":{\"footer\":\"Всего 10 млн строк. Данные условные.\"},\"xKey\":\"segment\",\"series\":[{\"dataKey\":\"rows\",\"label\":\"Строк\",\"valueFormat\":\"compact\"}],\"yAxisMin\":0,\"data\":[{\"segment\":\"Segment 1\",\"rows\":8000000},{\"segment\":\"Segment 2\",\"rows\":500000},{\"segment\":\"Segment 3\",\"rows\":500000},{\"segment\":\"Segment 4\",\"rows\":500000},{\"segment\":\"Segment 5\",\"rows\":500000}]}}/>\n</box>\n\nВопрос: что здесь является основной проблемой?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">Слишком много сегментов Greenplum.</radio>\n    <radio value=\"b\">Data Skew — большая часть строк попала на один сегмент, создавая неравномерную нагрузку.</radio>\n    <radio value=\"c\">Использование Hash Join вместо Nested Loop.</radio>\n    <radio value=\"d\">Недостаточно строк для эффективного распределения.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №22: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>\n\nПосле этого научимся находить `Data Skew` непосредственно в `EXPLAIN ANALYZE` и разберём, как отличать проблемы распределения от проблем статистики."
+          ]
+        },
+        "create_time": 1794577081.131354,
+        "id": "bac7eb3c-0779-40b8-918e-b20b033a4b40",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "rxy4e2",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "z2n03w",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-6",
+          "parent_id": "d1f2f47b-b5dd-47f4-9683-9b404655066d",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {}
+        }
+      },
+      "parent": "7fbe86ed-f33c-4c1c-a40d-95348901f267"
+    },
+    "bbb210c9-532c-4eea-b5a8-38fb7f987457": {
+      "id": "bbb210c9-532c-4eea-b5a8-38fb7f987457",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №4: b. Проверь."
+          ]
+        },
+        "create_time": 1791063894.632747,
+        "id": "bbb210c9-532c-4eea-b5a8-38fb7f987457",
+        "metadata": {
+          "image_results": [],
+          "model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "619238a5-c9b4-4d28-8b79-b2f2a5b74c8b"
+    },
+    "bbb21230-07b3-4237-82ab-0ac2e48e7384": {
+      "id": "bbb21230-07b3-4237-82ab-0ac2e48e7384",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "b"
+          ]
+        },
+        "create_time": 1791063771.392175,
+        "id": "bbb21230-07b3-4237-82ab-0ac2e48e7384",
+        "metadata": {
+          "image_results": [],
+          "model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "917ba996-c8d2-412f-b0a7-f4f754f6058d"
+    },
+    "bbb21541-6142-41be-874b-34b2d9cf4f5b": {
+      "id": "bbb21541-6142-41be-874b-34b2d9cf4f5b",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №2: d. Проверь."
+          ]
+        },
+        "create_time": 1791056812.403716,
+        "id": "bbb21541-6142-41be-874b-34b2d9cf4f5b",
+        "metadata": {
+          "image_results": [],
+          "model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "8c193ffc-dd45-46f1-b0fc-abfb85ddf1ef"
+    },
+    "bbb216a1-7686-470e-94c7-c42944ab956e": {
+      "id": "bbb216a1-7686-470e-94c7-c42944ab956e",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №5: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791064124.063198,
+        "id": "bbb216a1-7686-470e-94c7-c42944ab956e",
+        "metadata": {
+          "image_results": [],
+          "model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "94a0cad5-69ca-45df-9358-24839afaac91"
+    },
+    "bbb21fb8-23d6-4456-80ad-431ea22e7d9f": {
+      "id": "bbb21fb8-23d6-4456-80ad-431ea22e7d9f",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №5: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791064128.325915,
+        "id": "bbb21fb8-23d6-4456-80ad-431ea22e7d9f",
+        "metadata": {
+          "image_results": [],
+          "model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "2dc63bf8-be65-4966-bed5-aacec91b4108"
+    },
+    "bd4eed8e-4eb5-4953-abd1-8dca2aec43f4": {
+      "id": "bd4eed8e-4eb5-4953-abd1-8dca2aec43f4",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №8: a. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791121945.701,
+        "id": "bd4eed8e-4eb5-4953-abd1-8dca2aec43f4"
+      },
+      "parent": "d8f02c1e-6fad-482f-b675-b5ceaa315aa0"
+    },
+    "bfc0eb28-f353-44e5-b18b-e6c8842bcb39": {
+      "id": "bfc0eb28-f353-44e5-b18b-e6c8842bcb39",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ C — `Gather Motion` собирает потоки данных от нескольких сегментов в один поток на принимающем узле.**\n\n## 1. Как работает Gather Motion\n\nПредставим, что Greenplum использует четыре сегмента. Каждый сегмент выполняет свою часть запроса, а затем результаты собираются в одном месте.\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  <grid columns={4} gap={2}>\n    {#each [1,2,3,4] as n}\n      <grid-item>\n        <box background=\"surface-secondary\" radius=\"md\" padding={2} align=\"center\" gap={1}>\n          <text size=\"xs\" weight=\"medium\">Segment {n}</text>\n          <text size=\"2xs\" color=\"secondary\">Результат</text>\n          <title size=\"lg\" tabularNums>250</title>\n          <text size=\"3xs\" color=\"secondary\">строк</text>\n        </box>\n      </grid-item>\n    {/each}\n  </grid>\n  <svg viewBox=\"0 0 320 66\" width=\"100%\">\n    {#each [40,120,200,280] as x}\n      <path d={`M${x} 3 V22 L160 51`} stroke=\"#0D9488\" strokeWidth={2} fill=\"none\" strokeLinecap=\"round\"/>\n    {/each}\n    <path d=\"M154 45 L160 53 L166 45\" stroke=\"#0D9488\" strokeWidth={2} fill=\"none\" strokeLinejoin=\"round\"/>\n  </svg>\n  <box background=\"surface-secondary\" radius=\"md\" padding={3} align=\"center\" gap={1}>\n    **Gather Motion 4:1**\n    <title size=\"xl\" tabularNums>1 000 строк</title>\n    <text color=\"secondary\" size=\"xs\">Один принимающий узел</text>\n  </box>\n  <caption>Упрощённая схема: четыре потока объединяются в один.</caption>\n</box>\n\nВ отличие от `Broadcast Motion`, здесь данные не копируются на все сегменты, а собираются в одном месте.\n\n## 2. Почему Gather Motion может быть дорогим?\n\nПредставим два запроса.\n\n**Запрос A — агрегируем данные до Gather:**\n\n```sql\nSELECT\n    partner_name\n    ,COUNT(*) AS cnt\nFROM mart.calculation_osago\nGROUP BY partner_name;\n```\n\nВ зависимости от распределения данных Greenplum может сначала выполнить частичную агрегацию на сегментах, а затем передать гораздо меньше строк для окончательной агрегации.\n\n**Запрос B — передаём большой набор строк:**\n\n```sql\nSELECT *\nFROM mart.calculation_osago;\n```\n\nЕсли запрос возвращает 100 млн строк, `Gather Motion` может потребоваться передать огромный объём данных одному получателю.\n\nПоэтому при чтении плана нужно проверять, **сколько строк поступает в Gather Motion и какие операции выполняются до него**.\n\n---\n\n## 3. Проверим понимание всех трёх Motion\n\n| Оператор | Назначение |\n|---|---|\n| `Redistribute Motion` | Распределить строки между сегментами по ключу |\n| `Broadcast Motion` | Скопировать строки на каждый целевой сегмент |\n| `Gather Motion` | Собрать потоки данных в один |\n\nТеперь перейдём к практическому анализу плана Greenplum.\n\n### Вопрос №20\n\nЕсть два условных плана одного запроса.\n\n<box border radius=\"lg\" padding={3} gap={3}>\n  **План A**\n\n  ```text\n  Gather Motion 10:1\n    -> HashAggregate\n         (actual rows=100)\n         -> Seq Scan\n              (actual rows=10000000)\n  ```\n\n  **План B**\n\n  ```text\n  HashAggregate\n    -> Gather Motion 10:1\n         (actual rows=10000000)\n         -> Seq Scan\n              (actual rows=10000000)\n  ```\n</box>\n\nПредположим, что в обоих случаях результат одинаковый, а значения строк для сравнения приведены суммарно по сегментам.\n\nКакой план, скорее всего, эффективнее с точки зрения сетевой передачи данных?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">План A, потому что агрегация уменьшает количество строк до Gather Motion.</radio>\n    <radio value=\"b\">План B, потому что сначала лучше собрать все строки на одном узле.</radio>\n    <radio value=\"c\">Оба плана всегда одинаковы по производительности.</radio>\n    <radio value=\"d\">План B, потому что Gather Motion ускоряет HashAggregate.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №20: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>\n\nЭто важный навык: по расположению операторов в дереве плана определять, где Greenplum выполняет лишнюю передачу данных."
+          ]
+        },
+        "create_time": 1793695928.520595,
+        "id": "bfc0eb28-f353-44e5-b18b-e6c8842bcb39",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "blhiuh",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "ef8f8u",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-6",
+          "parent_id": "c7df8758-9ebc-4098-8390-d674e6fff621",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {}
+        }
+      },
+      "parent": "1030dbdc-725c-4704-bc9e-bb96feb2a551"
+    },
+    "c2c2ee9b-8abb-4bcd-82c5-647f79313070": {
+      "id": "c2c2ee9b-8abb-4bcd-82c5-647f79313070",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Правильно. **B — `Sort`**.\n\nВ этом плане потенциально дорогая часть:\n\n```text\nSort\n  -> Seq Scan\n```\n\nЕсли таблица содержит, например, 100 млн строк, сортировка такого объёма может быть очень затратной по CPU и памяти.\n\nОсобенно важно смотреть, что происходит с памятью. Если данных больше, чем может обработать доступная память, сортировка может выйти на диск. В плане это можно увидеть по дополнительным признакам, например `Sort Method`, `Memory` или `Disk` в `EXPLAIN ANALYZE`.\n\nНо здесь есть важная мысль: **`Seq Scan` сам по себе не является проблемой**. Последовательное чтение 100 млн строк может быть вполне нормальным. Вопрос в том, что происходит дальше с этими данными.\n\nТеперь переходим к тому, что для тебя особенно важно в Greenplum — `Motion`.\n\nВ обычном PostgreSQL запрос может выполняться в рамках одного сервера. Greenplum распределяет данные между несколькими сегментами:\n\n```text\n             Greenplum\n                 │\n       ┌─────────┼─────────┐\n       ↓         ↓         ↓\n    Segment 1 Segment 2 Segment 3\n```\n\nКаждая таблица распределяется по сегментам согласно `DISTRIBUTED BY`.\n\nИ вот здесь появляется очень важный вопрос:\n\n**где физически находятся строки, которые нам нужно соединить?**\n\nНапример, есть:\n\n```text\ncalculation_osago\nDISTRIBUTED BY (user_id)\n```\n\nи:\n\n```text\nuser_identity\nDISTRIBUTED BY (user_sk)\n```\n\nМы хотим:\n\n```sql\nJOIN user_identity ui\n    ON co.user_id = ui.user_id\n```\n\nСтроки с одинаковым `user_id` могут находиться на разных сегментах.\n\nGreenplum тогда должен переместить данные между сегментами.\n\nИменно это называется **Motion**.\n\nВ плане можно увидеть, например:\n\n```text\nRedistribute Motion\n```\n\nили:\n\n```text\nBroadcast Motion\n```\n\nили:\n\n```text\nGather Motion\n```\n\nИ вот здесь начинается одна из самых важных частей оптимизации Greenplum.\n\n### Вопрос №16\n\nПредставь план:\n\n```text\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Redistribute Motion\n       -> Seq Scan on calculation_osago\n  -> Redistribute Motion\n       -> Seq Scan on user_identity\n```\n\nЧто означает `Redistribute Motion`?\n\nA. Greenplum сортирует строки внутри каждой таблицы.\n\nB. Greenplum перемещает строки между сегментами, чтобы данные с одинаковым ключом оказались на нужных сегментах.\n\nC. Greenplum удаляет дубликаты.\n\nD. Greenplum собирает все данные на Master."
+          ]
+        },
+        "create_time": 1791489953.088827,
+        "id": "c2c2ee9b-8abb-4bcd-82c5-647f79313070",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "f791t9",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "1lknjm",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "ljztev",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "lmu5wv",
+              "preview_language": null,
+              "previewable": false
+            },
+            "4": {
+              "edited": false,
+              "id": "dxu2it",
+              "preview_language": null,
+              "previewable": false
+            },
+            "5": {
+              "edited": false,
+              "id": "ipo5p5",
+              "preview_language": null,
+              "previewable": false
+            },
+            "6": {
+              "edited": false,
+              "id": "3quuvq",
+              "preview_language": null,
+              "previewable": false
+            },
+            "7": {
+              "edited": false,
+              "id": "nswmwf",
+              "preview_language": null,
+              "previewable": false
+            },
+            "8": {
+              "edited": false,
+              "id": "au27gc",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "a74b8c99-3aa3-4696-a710-d2b68430468d",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "af820fa3-8bab-45a5-a8b2-e0a4c7150169"
+    },
+    "c73c3644-dc63-4d1c-98d1-a4f47ae4f6fe": {
+      "id": "c73c3644-dc63-4d1c-98d1-a4f47ae4f6fe",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ C — `Broadcast Motion` для таблицы `user_identity`.**\n\nРазберём, почему этот вариант наиболее выгоден в нашем примере.\n\n## 1. Сравним два варианта\n\nУ нас две таблицы:\n\n| Таблица | Количество строк |\n|---|---:|\n| `calculation_osago` | 100 000 000 |\n| `user_identity` | 5 000 |\n\nПредположим, что Greenplum использует 10 сегментов.\n\n<box border radius=\"lg\" padding={3} gap={3}>\n  <text weight=\"medium\">Вариант A — Broadcast маленькой таблицы</text>\n  <grid columns={2} gap={3}>\n    <grid-item>\n      <box background=\"surface-secondary\" padding={3} radius=\"md\" gap={1}>\n        <text color=\"secondary\" size=\"xs\">Строк передано по сети</text>\n        <title size=\"2xl\" color=\"success\" tabularNums>50 000</title>\n        <text size=\"xs\" color=\"secondary\">5 000 × 10 сегментов</text>\n      </box>\n    </grid-item>\n    <grid-item>\n      <box background=\"surface-secondary\" padding={3} radius=\"md\" gap={1}>\n        <text color=\"secondary\" size=\"xs\">Большая таблица</text>\n        <title size=\"2xl\" tabularNums>100 млн</title>\n        <text size=\"xs\" color=\"secondary\">Остаётся на своих сегментах</text>\n      </box>\n    </grid-item>\n  </grid>\n  <divider color=\"subtle\"/>\n  <text weight=\"medium\">Вариант B — Redistribute обеих таблиц</text>\n  <box background=\"surface-secondary\" padding={3} radius=\"md\" gap={1}>\n    <text color=\"secondary\" size=\"xs\">Строк обрабатывается перераспределением</text>\n    <title size=\"2xl\" tabularNums>100 005 000</title>\n    <text size=\"xs\" color=\"secondary\">100 млн + 5 тысяч строк</text>\n  </box>\n  <caption>Упрощённая оценка объёма Motion. Реальный сетевой трафик зависит от размещения данных, количества сегментов и размера строк.</caption>\n</box>\n\nРазница огромная.\n\nВ первом варианте Greenplum распространяет небольшую таблицу на все сегменты, после чего выполняет локальный `Hash Join`.\n\nВо втором варианте необходимо перераспределять гораздо больше данных.\n\nПоэтому оптимизатор часто выбирает `Broadcast Motion` для маленькой таблицы.\n\n## 2. Как это выглядит в EXPLAIN?\n\n```text\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n  -> Hash\n       -> Broadcast Motion\n            -> Seq Scan on user_identity ui\n```\n\nЧитаем снизу вверх:\n\n1. `Seq Scan` — читаем `user_identity`.\n2. `Broadcast Motion` — отправляем её строки на все целевые сегменты.\n3. `Hash` — строим локальную хеш-таблицу на каждом сегменте.\n4. `Seq Scan` — читаем `calculation_osago`.\n5. `Hash Join` — соединяем данные.\n\n**Главное правило:** при анализе `Motion` обращай внимание на количество и размер перемещаемых строк, а не только на название операции.\n\n---\n\n## 3. Следующая тема — Gather Motion\n\nМы уже разобрали два вида перемещения данных:\n\n- `Redistribute Motion` — перераспределение между сегментами.\n- `Broadcast Motion` — копирование данных на целевые сегменты.\n\nОстался третий важный оператор — `Gather Motion`.\n\nРассмотрим план:\n\n```text\nGather Motion 10:1\n  -> HashAggregate\n       Group Key: partner_name\n       -> Seq Scan on calculation_osago\n```\n\nОбрати внимание на `10:1`.\n\nВ Greenplum такая запись означает, что данные передаются от 10 отправителей к одному получателю.\n\nЭто может понадобиться, например, для сбора результатов распределённого запроса.\n\n### Вопрос №19\n\nЧто делает `Gather Motion`?\n\n{@body const [answer,setAnswer] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={answer} onChange={setAnswer}>\n    <radio value=\"a\">Копирует все строки на каждый сегмент.</radio>\n    <radio value=\"b\">Перераспределяет строки по хешу ключа JOIN.</radio>\n    <radio value=\"c\">Собирает потоки данных от нескольких сегментов в один поток на принимающем узле.</radio>\n    <radio value=\"d\">Удаляет дубликаты перед группировкой.</radio>\n  </radio-group>\n  <button block disabled={!answer} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №19: \"+answer+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1793695604.930357,
+        "id": "c73c3644-dc63-4d1c-98d1-a4f47ae4f6fe",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "lcxewv",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "i41cv1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-6",
+          "parent_id": "1b259479-153b-484a-a98e-f528ee071c61",
+          "resolved_model_slug": "gpt-6",
+          "view_state": {}
+        }
+      },
+      "parent": "199993cb-3d1e-4525-9b28-55c974167559"
+    },
+    "c7a3ca26-d5c7-4f22-b526-99b854de2f6b": {
+      "id": "c7a3ca26-d5c7-4f22-b526-99b854de2f6b",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1790778787.507,
+        "id": "c7a3ca26-d5c7-4f22-b526-99b854de2f6b"
+      },
+      "parent": "15b007c6-ccf9-443d-90c7-b6ffe014bb47"
+    },
+    "cc272b7d-a564-45e1-9855-e0f48f1b3b3d": {
+      "id": "cc272b7d-a564-45e1-9855-e0f48f1b3b3d",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Правильно. **B**.\n\nГлавная идея именно такая: `Hash Join` позволяет избежать огромного количества повторных поисков, характерных для `Nested Loop`.\n\nДля примера:\n\n```text\nNested Loop\n10 000 000 строк\n        ↓\n10 000 000 отдельных поисков\n```\n\nА `Hash Join` условно делает:\n\n```text\nHash Join\n    ↓\nпостроить hash table один раз\n    ↓\nпросканировать вторую таблицу\n    ↓\nискать совпадения в hash table\n```\n\nПоэтому для больших объёмов данных `Hash Join` часто оказывается гораздо эффективнее.\n\nНо есть важное условие: хеш-таблица должна помещаться в доступную память. Если нет, начинаются дополнительные операции с диском, и производительность может сильно ухудшиться.\n\nТеперь добавим в план ещё два узла:\n\n```text\nHash Join\n  Hash Cond: (co.user_id = ui.user_id)\n  -> Seq Scan on calculation_osago co\n       (actual rows=10000000)\n  -> Hash\n       (actual rows=1000000)\n       -> Seq Scan on user_identity ui\n            (actual rows=1000000)\n```\n\nЗдесь `Hash` — это не отдельная таблица. Это операция построения хеш-структуры из результата `Seq Scan on user_identity`.\n\nТо есть логика примерно такая:\n\n```text\nuser_identity\n      ↓\n   Seq Scan\n      ↓\n    Hash\n      ↓\n  Hash Table\n      ↑\n      │ поиск\n      │\ncalculation_osago\n      ↓\n   Seq Scan\n```\n\nВопрос №14:\n\nНа какой таблице в этом плане строится hash table?\n\nA. `calculation_osago`\n\nB. `user_identity`\n\nC. На обеих таблицах\n\nD. Нельзя определить по этому плану"
+          ]
+        },
+        "create_time": 1791489236.899582,
+        "id": "cc272b7d-a564-45e1-9855-e0f48f1b3b3d",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "a0heyr",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "uof15h",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "gshet5",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "tg0bnv",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [],
+          "model_slug": "gpt-5-6",
+          "parent_id": "74a8003f-0440-44b2-973a-92ed5191eb75",
+          "resolved_model_slug": "gpt-5-6"
+        }
+      },
+      "parent": "6bafa4da-71ae-469e-9240-7239765ab6ef"
+    },
+    "client-created-root": {
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "d48cf61e-5e4e-406d-8780-9d05d387c45b": {
+      "id": "d48cf61e-5e4e-406d-8780-9d05d387c45b",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "C"
+          ]
+        },
+        "create_time": 1791488555.58,
+        "id": "d48cf61e-5e4e-406d-8780-9d05d387c45b"
+      },
+      "parent": "5a1e56d4-5088-4f7d-a7af-f935c0e75394"
+    },
+    "d8f02c1e-6fad-482f-b675-b5ceaa315aa0": {
+      "id": "d8f02c1e-6fad-482f-b675-b5ceaa315aa0",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\nОтвет B — после поиска по индексу 5000 строк не прошли дополнительный фильтр.\n\nРазберём пошагово.\n\n```sql\nSELECT *\nFROM mart.calculation_osago\nWHERE user_id = 12345\n  AND calculation_type = 'osago_search';\n```\n\nПредположим, что индекс создан только по `user_id`.\n\nПлан:\n\n```text\nIndex Scan using idx_user_id\n  Index Cond: (user_id = 12345)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 5000\n```\n\n**Что происходит:**\n\n1. База обращается к индексу `idx_user_id`.\n2. Находит записи с `user_id = 12345`.\n3. Проверяет для найденных записей условие `calculation_type = 'osago_search'`.\n4. Отбрасывает 5000 строк, не соответствующих условию.\n5. Возвращает оставшиеся строки.\n\n### Важное различие\n\n| Элемент плана | Значение |\n|---|---|\n| `Index Cond` | Условие поиска непосредственно по индексу |\n| `Filter` | Дополнительная проверка найденных строк |\n| `Rows Removed by Filter` | Количество строк, отброшенных дополнительным фильтром |\n\n### Как это может помочь оптимизировать запрос?\n\nПредставим, что у пользователя найдено 100 000 расчётов, из которых только 1000 имеют тип `osago_search`.\n\nПолучается, что база дополнительно проверила и отбросила 99% найденных записей.\n\nВ некоторых случаях имеет смысл рассмотреть составной индекс:\n\n```sql\nCREATE INDEX idx_user_id_calculation_type\n    ON mart.calculation_osago (user_id, calculation_type);\n```\n\nТогда оба условия потенциально могут использоваться непосредственно при поиске.\n\nНо для Greenplum сначала нужно проверить тип таблицы, способ её хранения и возможности индексирования. Не стоит создавать индекс только на основании одного узла плана.\n\n---\n\n## Вопрос № 8. Проверим понимание\n\nТеперь немного усложним задачу.\n\nЕсть такой план:\n\n```text\nIndex Scan using idx_user_id\n  (actual time=0.100..1200.000 rows=1000)\n  Index Cond: (user_id = 12345)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 99000\n```\n\nСколько строк база получила после обращения к индексу до применения дополнительного фильтра?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">1 000</radio>\n    <radio value=\"b\">99 000</radio>\n    <radio value=\"c\">100 000</radio>\n    <radio value=\"d\">Неизвестно</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №8: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791121716.382827,
+        "id": "d8f02c1e-6fad-482f-b675-b5ceaa315aa0",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "rr8cp5",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "wq07nq",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "i0qooq",
+              "preview_language": null,
+              "previewable": false
+            },
+            "3": {
+              "edited": false,
+              "id": "qponbn",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "1daac515-b529-43a9-97a6-78f3553ad70a",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "eea53047-57b0-4a2b-8bd4-d6269983a4a2"
+    },
+    "e4efadce-9b83-41f8-bf73-b6b6dbafda20": {
+      "id": "e4efadce-9b83-41f8-bf73-b6b6dbafda20",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\"><icon name=\"check-circle\" size=\"xs\" inline/> Правильно!</badge>\n\n**Ответ B — Seq Scan, скорее всего, будет эффективнее.**\n\nРазберём почему.\n\nУ нас таблица из 100 млн строк, условие возвращает 80 млн.\n\nТо есть нужно получить 80% таблицы.\n\n### 1. Как работает Seq Scan\n\nБаза последовательно читает таблицу и проверяет условие для каждой строки.\n\nВ нашем случае:\n- читает 100 млн строк;\n- проверяет `user_id`;\n- возвращает 80 млн строк.\n\n### 2. Как работает Index Scan\n\nБаза обращается к индексу, находит подходящие значения `user_id`, а затем получает соответствующие строки таблицы.\n\nПроблема в том, что при 80 млн подходящих строк приходится обращаться к большому количеству записей таблицы.\n\nТакие обращения могут быть существенно дороже последовательного чтения.\n\nПоэтому оптимизатор может предпочесть `Seq Scan`.\n\n### 3. Главное правило\n\n| Условие | Вероятный вариант |\n|---|---|\n| Нужно получить небольшое количество строк | Index Scan |\n| Нужно получить большую часть таблицы | Seq Scan |\n| Нужно получить почти всю таблицу | Обычно Seq Scan |\n\nЭто ориентир, а не жёсткое правило. Выбор зависит от структуры индекса, размера строк, статистики, кэширования и стоимости операций.\n\n### Важный момент именно для Greenplum\n\nВ Greenplum есть особенность: таблицы распределены между сегментами.\n\nПоэтому при анализе плана нам недостаточно увидеть `Seq Scan` или `Index Scan`.\n\nНужно также понимать:\n- сколько данных читается на каждом сегменте;\n- требуется ли перераспределение данных;\n- возникает ли перекос нагрузки между сегментами.\n\nК этому перейдём чуть позже.\n\n---\n\n## Вопрос № 6. Проверим понимание\n\nДопустим, в плане видим:\n\n```text\nSeq Scan on calculation_osago\n  (cost=0.00..50000.00 rows=100000 width=300)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 9900000\n```\n\nЧто можно сказать об этой операции?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">База прочитала 100 тысяч строк, остальные 9,9 млн не читала.</radio>\n    <radio value=\"b\">База проверила около 10 млн строк, из которых 100 тысяч прошли фильтр.</radio>\n    <radio value=\"c\">База использовала индекс для поиска 100 тысяч строк.</radio>\n    <radio value=\"d\">Операция обязательно выполнялась медленно, поскольку использовался Seq Scan.</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №6: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791064235.523959,
+        "id": "e4efadce-9b83-41f8-bf73-b6b6dbafda20",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "0chgpo",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "21ffeb23-1b9a-482c-a67b-02590edf3b00",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "bbb216a1-7686-470e-94c7-c42944ab956e"
+    },
+    "ee1ef269-4e73-4e5c-8c0b-1c3cf185532c": {
+      "id": "ee1ef269-4e73-4e5c-8c0b-1c3cf185532c",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №9: d. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791122092.59,
+        "id": "ee1ef269-4e73-4e5c-8c0b-1c3cf185532c"
+      },
+      "parent": "ff18531d-de1c-4bcb-8361-a526f919b304"
+    },
+    "eea53047-57b0-4a2b-8bd4-d6269983a4a2": {
+      "id": "eea53047-57b0-4a2b-8bd4-d6269983a4a2",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "user"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Мой ответ на вопрос №7: b. Проверь и объясни."
+          ]
+        },
+        "create_time": 1791121713.977,
+        "id": "eea53047-57b0-4a2b-8bd4-d6269983a4a2"
+      },
+      "parent": "afbd97ad-9d72-48aa-99cb-c3507e89bf65"
+    },
+    "ff18531d-de1c-4bcb-8361-a526f919b304": {
+      "id": "ff18531d-de1c-4bcb-8361-a526f919b304",
+      "message": {
+        "author": {
+          "name": null,
+          "role": "assistant"
+        },
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"danger\">Неверно</badge>\n\nПравильный ответ: **C — 100 000 строк.**\n\nРазберём внимательно. Здесь проверяется важное различие между количеством строк до фильтрации и после неё.\n\nИсходный план:\n\n```text\nIndex Scan using idx_user_id\n  (actual time=0.100..1200.000 rows=1000)\n  Index Cond: (user_id = 12345)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 99000\n```\n\nУ нас есть два показателя:\n\n| Показатель | Количество |\n|---|---:|\n| Строки, найденные по индексу | 100 000 |\n| Строки, отброшенные фильтром | 99 000 |\n| Строки, оставшиеся после фильтра | 1 000 |\n\nРасчёт:\n\n\\[\n100\\,000 = 99\\,000 + 1\\,000\n\\]\n\n### Почему твой ответ A неверный?\n\n`rows=1000` показывает количество строк, которое узел `Index Scan` вернул после применения фильтра.\n\nТо есть это уже результат всей операции, а не только обращения к индексу.\n\n### Запомни важную последовательность\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  <box background=\"surface-secondary\" radius=\"md\" padding={3} align=\"center\">\n    **Index Cond**\n\n    <text size=\"sm\" color=\"secondary\">Поиск по user_id</text>\n  </box>\n  <icon name=\"arrow-down\" color=\"secondary\" size=\"lg\"/>\n  <box background=\"surface-secondary\" radius=\"md\" padding={3} align=\"center\">\n    **100 000 строк**\n\n    <text size=\"sm\" color=\"secondary\">Найдено по индексу</text>\n  </box>\n  <icon name=\"arrow-down\" color=\"secondary\" size=\"lg\"/>\n  <box background=\"surface-secondary\" radius=\"md\" padding={3} align=\"center\">\n    **Filter**\n\n    <text size=\"sm\" color=\"secondary\">Проверка calculation_type</text>\n  </box>\n  <icon name=\"arrow-down\" color=\"secondary\" size=\"lg\"/>\n  <row gap={2}>\n    <box background=\"surface-secondary\" radius=\"md\" padding={3} flex=\"1\" align=\"center\">\n      <title size=\"xl\" color=\"danger\" tabularNums>99 000</title>\n      <text size=\"xs\" color=\"secondary\" textAlign=\"center\">Отброшено</text>\n    </box>\n    <box background=\"surface-secondary\" radius=\"md\" padding={3} flex=\"1\" align=\"center\">\n      <title size=\"xl\" color=\"success\" tabularNums>1 000</title>\n      <text size=\"xs\" color=\"secondary\" textAlign=\"center\">Возвращено</text>\n    </box>\n  </row>\n</box>\n\n**Небольшое уточнение:** в реальном Greenplum/PostgreSQL при `EXPLAIN ANALYZE` количество строк и `Rows Removed by Filter` могут отображаться с особенностями учёта параллельного выполнения и циклов. В нашем учебном примере считаем, что оба значения относятся к одному выполнению узла.\n\n---\n\n### Вопрос № 9. Закрепим тему\n\nПредположим, мы видим:\n\n```text\nIndex Scan using idx_user_id\n  (actual time=0.100..1200.000 rows=1000)\n  Index Cond: (user_id = 12345)\n  Filter: (calculation_type = 'osago_search')\n  Rows Removed by Filter: 99000\n```\n\nКакую долю строк, найденных по индексу, база отбросила?\n\n{@body const [a,setA] = DIL.useState(\"\")}\n<box border radius=\"lg\" padding={3} gap={3}>\n  <radio-group direction=\"col\" value={a} onChange={setA}>\n    <radio value=\"a\">1%</radio>\n    <radio value=\"b\">10%</radio>\n    <radio value=\"c\">50%</radio>\n    <radio value=\"d\">99%</radio>\n  </radio-group>\n  <button block disabled={!a} onClick={()=>GenUI.issueNewTurn(\"Мой ответ на вопрос №9: \"+a+\". Проверь и объясни.\")}>Ответить</button>\n</box>"
+          ]
+        },
+        "create_time": 1791121947.578617,
+        "id": "ff18531d-de1c-4bcb-8361-a526f919b304",
+        "metadata": {
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "026i7m",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "rjzlus",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "prompt_text": null,
+              "type": "client_defined_widget"
+            }
+          ],
+          "model_slug": "gpt-5-6",
+          "parent_id": "422173d0-91ba-4a4f-8fe9-1b00eaf5510a",
+          "resolved_model_slug": "gpt-5-6",
+          "view_state": {}
+        }
+      },
+      "parent": "bd4eed8e-4eb5-4953-abd1-8dca2aec43f4"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "pinned_time": null,
+  "plugin_ids": null,
+  "title": "Обучение SQL",
+  "update_time": 1795102248.213348,
+  "voice": null
+}
