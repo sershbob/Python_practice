@@ -27,3 +27,17 @@ def get_paid_orders_summary(report_date):
 		if conn is not None:
 			conn.close()
 
+
+def print_summary(summary:set):
+		if summary == None:
+			print('Отчет не получен')
+		elif summary[0] == 0:
+			print('Оплаченных заказов нет')
+		else:
+			print(summary)
+
+
+def run_report(report_date):
+	summary = get_paid_orders_summary(report_date)
+	print_summary(summary=summary)
+	
