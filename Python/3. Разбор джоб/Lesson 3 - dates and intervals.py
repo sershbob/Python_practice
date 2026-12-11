@@ -2,16 +2,20 @@ from datetime import date
 from datetime import datetime
 from datetime import timedelta
 
-def period_bounds(date_from, date_to):
-    date_from_str = date.fromisoformat(date_from)
-    date_to_str = date.fromisoformat(date_to)
+def period_bounds(date_from='', date_to='', today=None):
+    if today == None:
+        today = date.today()
+    start = date.fromisoformat(date_from) if date_from else today - timedelta(days=1)
+    end = date.fromisoformat(date_to) if date_to else today
 
-    if date_from_str > date_to_str:
-        raise ValueError('Верхняя граница даты не может быть раньше верхней')
+    if start > end:
+        raise ValueError('Верхняя граница даты не может быть раньше нижней')
+    if end > today:
+        raise ValueError('Верхняя граница не может быть позже сегодняшней даты')
 
-    date_to_result = date_to_str + timedelta(days = 1)
+    end_str = end + timedelta(days = 1)
 
-    return (date_from_str, date_to_result)
+    return (start, end_str)
 
 
-print(period_bounds('2026-10-10', '2026-10-09'))
+print(period_bounds(today=date(2026, 10,12)))
