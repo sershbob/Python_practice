@@ -1,6 +1,5 @@
-from datetime import date
-from datetime import datetime
-from datetime import timedelta
+from datetime import date, timedelta
+
 
 def period_bounds(date_from='', date_to='', today=None):
     if today == None:
