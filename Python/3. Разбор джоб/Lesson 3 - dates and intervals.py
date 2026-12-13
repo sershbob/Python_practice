@@ -7,6 +7,8 @@ def period_bounds(date_from='', date_to='', today=None):
 
     now_msk = datetime.now(MSK)
 
+    now_ts = int(now_msk.timestamp())
+
     today_msk = now_msk.date()
 
     if today == None:
