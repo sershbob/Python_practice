@@ -17,4 +17,4 @@ def period_bounds(date_from='', date_to='', today=None):
     return (start, end_str)
 
 
-print(period_bounds(today=date(2026, 10,12)))
+print(period_bounds(date_to='2026-10-11', today=date(2026, 10,12)))
