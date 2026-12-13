@@ -1,9 +1,16 @@
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
+from zoneinfo import ZoneInfo 
 
 
 def period_bounds(date_from='', date_to='', today=None):
+    MSK = ZoneInfo('Europe/Moscow')
+
+    now_msk = datetime.now(MSK)
+
+    today_msk = now_msk.date()
+
     if today == None:
-        today = date.today()
+        today = today_msk
     start = date.fromisoformat(date_from) if date_from else today - timedelta(days=1)
     end = date.fromisoformat(date_to) if date_to else today
 
@@ -16,5 +23,7 @@ def period_bounds(date_from='', date_to='', today=None):
 
     return (start, end_str)
 
-
-print(period_bounds(date_to='2026-10-11', today=date(2026, 10,12)))
+try:
+    print(period_bounds(date_from='2026-02-30', today=date(2026, 3, 1)))
+except ValueError:
+    print('Некорректная дата')
