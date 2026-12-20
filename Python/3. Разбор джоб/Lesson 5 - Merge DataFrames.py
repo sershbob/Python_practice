@@ -1,5 +1,7 @@
 import pandas as pd
 
+from pathlib import Path
+
 order = [
     {'order_id': 1, 'amount': 2000, 'status':'confirmed'},
     {'order_id': 2, 'amount': 1000, 'status':''},
@@ -17,4 +19,11 @@ clients = pd.DataFrame(data=client)
 
 orders_with_clients = pd.merge(left=orders, right=clients, how='outer', on='order_id', suffixes=('_order', '_client'))
 
-print(orders_with_clients)
+reports_dir = Path(__file__).parent / 'reports'
+reports_dir.mkdir(exist_ok=True)
+output_path = reports_dir / 'client_report.csv'
+
+orders_with_clients.to_csv(output_path, index=False)
+
+print(Path.cwd())
+print(output_path)

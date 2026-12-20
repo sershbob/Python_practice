@@ -1,0 +1,5 @@
+order_id,amount,status_order,client_id,status_client
+1,2000.0,confirmed,c2,
+2,1000.0,,c1,waiting
+3,,cancelled,,
+4,,,c3,marked
