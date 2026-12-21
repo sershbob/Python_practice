@@ -25,5 +25,9 @@ output_path = reports_dir / 'client_report.csv'
 
 orders_with_clients.to_csv(output_path, index=False)
 
-print(Path.cwd())
-print(output_path)
+loaded_report = pd.read_csv(output_path,dtype={'client_id':'string'}, usecols=['order_id', 'client_id'])
+
+# print(loaded_report.dtypes)
+
+print(loaded_report)
+
